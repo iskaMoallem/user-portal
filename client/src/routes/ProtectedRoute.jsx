@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useParams } from 'react-router-dom';
 import useCurrentUser from '../hooks/useCurrentUser';
-import { LOGIN_PATH, buildHomePath } from './appPaths';
+import RedirectToUserHome from './RedirectToUserHome';
+import { LOGIN_PATH } from './appPaths';
 
 function ProtectedRoute() {
   const { currentUser } = useCurrentUser();
@@ -10,7 +11,7 @@ function ProtectedRoute() {
     return <Navigate to={LOGIN_PATH} replace />;
   }
   if (currentUser.username !== username) {
-    return <Navigate to={buildHomePath(currentUser.username)} replace />;
+    return <RedirectToUserHome />;
   }
   return <Outlet />;
 }

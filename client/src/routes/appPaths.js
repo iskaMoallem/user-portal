@@ -1,12 +1,19 @@
+const LOGIN_SEGMENT = 'login';
+const REGISTER_SEGMENT = 'register';
+
 const ROOT_PATH = '/';
-const LOGIN_PATH = '/login';
-const REGISTER_PATH = '/register';
-const REGISTER_DETAILS_PATH = '/register/details';
+const LOGIN_PATH = `/${LOGIN_SEGMENT}`;
+const REGISTER_PATH = `/${REGISTER_SEGMENT}`;
+const REGISTER_DETAILS_PATH = `${REGISTER_PATH}/details`;
 const USER_PATH = '/:username';
+
 const HOME_SECTION = 'home';
 const INFO_SECTION = 'info';
+const TODOS_SECTION = 'todos';
+const POSTS_SECTION = 'posts';
+const ALBUMS_SECTION = 'albums';
 
-const FIXED_TOP_LEVEL_PATHS = [LOGIN_PATH, REGISTER_PATH];
+const RESERVED_USERNAMES = [LOGIN_SEGMENT, REGISTER_SEGMENT];
 
 function buildHomePath(username) {
   return `/${username}/${HOME_SECTION}`;
@@ -20,6 +27,9 @@ export {
   USER_PATH,
   HOME_SECTION,
   INFO_SECTION,
-  FIXED_TOP_LEVEL_PATHS,
+  TODOS_SECTION,
+  POSTS_SECTION,
+  ALBUMS_SECTION,
+  RESERVED_USERNAMES,
   buildHomePath,
 };

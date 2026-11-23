@@ -1,15 +1,18 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { createUser } from '../../api/usersApi';
 import AuthLayout from '../../components/AuthLayout/AuthLayout';
-import FormField from '../../components/FormField/FormField';
-import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import useFormFields from '../../hooks/useFormFields';
-import useFormSubmit from '../../hooks/useFormSubmit';
+import Form from '../../components/Form/Form';
 import useEnterUserHome from '../../hooks/useEnterUserHome';
 import { REGISTER_PATH } from '../../routes/appPaths';
-import './RegisterDetails.css';
 
-const EMPTY_DETAILS_FORM = { name: '', email: '', phone: '', street: '', city: '', companyName: '' };
+const DETAILS_FIELDS = [
+  { label: 'שם מלא', name: 'name' },
+  { label: 'אימייל', name: 'email', type: 'email' },
+  { label: 'טלפון', name: 'phone', type: 'tel' },
+  { label: 'רחוב (רשות)', name: 'street', isRequired: false },
+  { label: 'עיר (רשות)', name: 'city', isRequired: false },
+  { label: 'שם החברה (רשות)', name: 'companyName', isRequired: false },
+];
 
 function buildNewUser(credentials, detailsValues) {
   const { name, email, phone, street, city, companyName } = detailsValues;
@@ -26,15 +29,12 @@ function buildNewUser(credentials, detailsValues) {
 
 function RegisterDetails() {
   const { state: credentials } = useLocation();
-  const { formValues, handleFieldChange } = useFormFields(EMPTY_DETAILS_FORM);
   const enterUserHome = useEnterUserHome();
 
-  async function saveNewUser() {
-    const createdUser = await createUser(buildNewUser(credentials, formValues));
+  async function saveNewUser(detailsValues) {
+    const createdUser = await createUser(buildNewUser(credentials, detailsValues));
     enterUserHome(createdUser);
   }
-
-  const { errorMessage, isSubmitting, handleSubmit } = useFormSubmit(saveNewUser);
 
   if (!credentials) {
     return <Navigate to={REGISTER_PATH} replace />;
@@ -42,16 +42,7 @@ function RegisterDetails() {
 
   return (
     <AuthLayout title="השלמת פרטים">
-      <form onSubmit={handleSubmit}>
-        <FormField label="שם מלא" name="name" value={formValues.name} onChange={handleFieldChange} />
-        <FormField label="אימייל" name="email" type="email" value={formValues.email} onChange={handleFieldChange} />
-        <FormField label="טלפון" name="phone" type="tel" value={formValues.phone} onChange={handleFieldChange} />
-        <FormField label="רחוב (רשות)" name="street" value={formValues.street} onChange={handleFieldChange} isRequired={false} />
-        <FormField label="עיר (רשות)" name="city" value={formValues.city} onChange={handleFieldChange} isRequired={false} />
-        <FormField label="שם החברה (רשות)" name="companyName" value={formValues.companyName} onChange={handleFieldChange} isRequired={false} />
-        <ErrorMessage message={errorMessage} />
-        <button type="submit" disabled={isSubmitting}>סיום הרשמה</button>
-      </form>
+      <Form fields={DETAILS_FIELDS} submitAction={saveNewUser} submitText="סיום הרשמה" />
     </AuthLayout>
   );
 }

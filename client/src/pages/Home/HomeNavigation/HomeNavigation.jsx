@@ -1,13 +1,19 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import useCurrentUser from '../../../hooks/useCurrentUser';
-import { LOGIN_PATH, INFO_SECTION } from '../../../routes/appPaths';
+import {
+  LOGIN_PATH,
+  INFO_SECTION,
+  TODOS_SECTION,
+  POSTS_SECTION,
+  ALBUMS_SECTION,
+} from '../../../routes/appPaths';
 import './HomeNavigation.css';
 
-const HOME_SECTIONS = [
+const HOME_NAVIGATION_ITEMS = [
   { label: 'פרטים', path: INFO_SECTION, isAvailable: true },
-  { label: 'משימות', path: 'todos', isAvailable: false },
-  { label: 'פוסטים', path: 'posts', isAvailable: false },
-  { label: 'אלבומים', path: 'albums', isAvailable: false },
+  { label: 'משימות', path: TODOS_SECTION, isAvailable: false },
+  { label: 'פוסטים', path: POSTS_SECTION, isAvailable: false },
+  { label: 'אלבומים', path: ALBUMS_SECTION, isAvailable: false },
 ];
 
 function buildSectionLinkClassName({ isActive }) {
@@ -23,7 +29,7 @@ function HomeNavigation() {
     navigate(LOGIN_PATH, { replace: true });
   }
 
-  const sectionButtons = HOME_SECTIONS.map((section) =>
+  const sectionButtons = HOME_NAVIGATION_ITEMS.map((section) =>
     section.isAvailable ? (
       <NavLink key={section.path} to={section.path} className={buildSectionLinkClassName}>
         {section.label}

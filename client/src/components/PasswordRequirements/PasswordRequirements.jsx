@@ -1,4 +1,4 @@
-import { PASSWORD_REQUIREMENTS } from './passwordRequirementsList';
+import { PASSWORD_REQUIREMENTS } from '../../validation/passwordRules';
 import './PasswordRequirements.css';
 
 const PASSWORD_REQUIREMENTS_TITLE = 'דרישות הסיסמה:';

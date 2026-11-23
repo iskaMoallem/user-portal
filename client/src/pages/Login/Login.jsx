@@ -1,15 +1,15 @@
-import { Link } from 'react-router-dom';
 import { fetchUserByUsername } from '../../api/usersApi';
 import AuthLayout from '../../components/AuthLayout/AuthLayout';
-import FormField from '../../components/FormField/FormField';
-import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import useFormFields from '../../hooks/useFormFields';
-import useFormSubmit from '../../hooks/useFormSubmit';
+import Form from '../../components/Form/Form';
 import useEnterUserHome from '../../hooks/useEnterUserHome';
 import { REGISTER_PATH } from '../../routes/appPaths';
-import './Login.css';
 
-const EMPTY_LOGIN_FORM = { username: '', password: '' };
+const LOGIN_FIELDS = [
+  { label: 'שם משתמש', name: 'username' },
+  { label: 'סיסמה', name: 'password', type: 'password' },
+];
+
+const SWITCH_TO_REGISTER = { question: 'אין לך חשבון?', linkText: 'להרשמה', path: REGISTER_PATH };
 const WRONG_CREDENTIALS_MESSAGE = 'שם משתמש או סיסמה שגויים';
 
 function isPasswordCorrect(user, password) {
@@ -17,30 +17,19 @@ function isPasswordCorrect(user, password) {
 }
 
 function Login() {
-  const { formValues, handleFieldChange } = useFormFields(EMPTY_LOGIN_FORM);
   const enterUserHome = useEnterUserHome();
 
-  async function logInUser() {
-    const user = await fetchUserByUsername(formValues.username);
-    if (!isPasswordCorrect(user, formValues.password)) {
+  async function logInUser({ username, password }) {
+    const user = await fetchUserByUsername(username);
+    if (!isPasswordCorrect(user, password)) {
       throw new Error(WRONG_CREDENTIALS_MESSAGE);
     }
     enterUserHome(user);
   }
 
-  const { errorMessage, isSubmitting, handleSubmit } = useFormSubmit(logInUser);
-
   return (
-    <AuthLayout title="התחברות">
-      <form onSubmit={handleSubmit}>
-        <FormField label="שם משתמש" name="username" value={formValues.username} onChange={handleFieldChange} />
-        <FormField label="סיסמה" name="password" type="password" value={formValues.password} onChange={handleFieldChange} />
-        <ErrorMessage message={errorMessage} />
-        <button type="submit" disabled={isSubmitting}>כניסה</button>
-      </form>
-      <p>
-        אין לך חשבון? <Link to={REGISTER_PATH}>להרשמה</Link>
-      </p>
+    <AuthLayout title="התחברות" switchLink={SWITCH_TO_REGISTER}>
+      <Form fields={LOGIN_FIELDS} submitAction={logInUser} submitText="כניסה" />
     </AuthLayout>
   );
 }

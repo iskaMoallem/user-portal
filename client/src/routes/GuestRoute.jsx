@@ -1,12 +1,12 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import useCurrentUser from '../hooks/useCurrentUser';
-import { buildHomePath } from './appPaths';
+import RedirectToUserHome from './RedirectToUserHome';
 
 function GuestRoute() {
   const { currentUser } = useCurrentUser();
 
   if (currentUser) {
-    return <Navigate to={buildHomePath(currentUser.username)} replace />;
+    return <RedirectToUserHome />;
   }
   return <Outlet />;
 }

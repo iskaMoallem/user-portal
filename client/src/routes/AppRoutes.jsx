@@ -1,7 +1,6 @@
-import { useRoutes } from 'react-router-dom';
+import { Navigate, useRoutes } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute';
 import GuestRoute from './GuestRoute';
-import RootRedirect from './RootRedirect';
 import {
   ROOT_PATH,
   LOGIN_PATH,
@@ -19,10 +18,10 @@ import Info from '../pages/Info/Info';
 import NotFound from '../pages/NotFound/NotFound';
 
 const appRoutes = [
-  { path: ROOT_PATH, element: <RootRedirect /> },
   {
     element: <GuestRoute />,
     children: [
+      { path: ROOT_PATH, element: <Navigate to={LOGIN_PATH} replace /> },
       { path: LOGIN_PATH, element: <Login /> },
       { path: REGISTER_PATH, element: <Register /> },
       { path: REGISTER_DETAILS_PATH, element: <RegisterDetails /> },
@@ -35,6 +34,7 @@ const appRoutes = [
         path: USER_PATH,
         element: <Home />,
         children: [
+          { index: true, element: <Navigate to={HOME_SECTION} replace /> },
           { path: HOME_SECTION, element: null },
           { path: INFO_SECTION, element: <Info /> },
         ],

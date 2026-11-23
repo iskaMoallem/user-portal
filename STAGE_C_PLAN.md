@@ -20,7 +20,7 @@
 - חלוקה לקומפוננטות – מדויקת ומקצועית. עדיף הרבה קומפוננטות קטנות וברורות מאשר מעט גדולות ועמוסות.
 - טיפול בשגיאות בכל פנייה לשרת, עם הודעה ברורה למשתמש **בעברית**.
 - לא לשים פונקציות ב-dependencies של `useEffect`, וגם לא את המשתמש המחובר.
-- כל קומפוננטה יושבת בתיקייה משלה, יחד עם קובץ ה-CSS שלה.
+- כל קומפוננטה יושבת בתיקייה משלה. קובץ CSS נוצר רק כשיש בו עיצוב (לא משאירים קבצים ריקים).
 
 ---
 
@@ -32,24 +32,25 @@ client/src/
   routes/
     AppRoutes.jsx     ← מערך כל הכתובות (useRoutes)
     ProtectedRoute.jsx← השומר על הדפים הפנימיים
-    GuestRoute.jsx    ← השומר על דפי ההתחברות וההרשמה (רק לא מחובר)
-    RootRedirect.jsx  ← מפנה את הכתובת הראשית לפי מצב
-    appPaths.js       ← כל הכתובות של האתר במקום אחד + בניית הכתובת של דף הבית
+    GuestRoute.jsx    ← השומר על דפי ההתחברות וההרשמה, וגם על הכתובת הראשית (רק לא מחובר)
+    RedirectToUserHome.jsx ← ההפניה היחידה לדף הבית של המשתמש המחובר
+    appPaths.js       ← כל הכתובות של האתר במקום אחד + שמות שמורים + בניית הכתובת של דף הבית
   context/
     UserContext.js    ← יוצר את הקופסה המשותפת בלבד (createContext)
     UserProvider.jsx  ← המשתמש המחובר + login / logout
   api/
     apiRequest.js     ← הפונקציה היחידה שמדברת עם השרת
     usersApi.js       ← פעולות על משתמשים (עוברות דרך apiRequest)
-  hooks/              ← Custom Hooks גנריים
-  pages/
-    Login/            (Login.jsx + Login.css)
+  hooks/              ← Custom Hooks גנריים (useForm, useCurrentUser, useEnterUserHome)
+  validation/         ← כללי תקינות (passwordRules.js, registerRules.js)
+  pages/              ← קובץ CSS נוצר רק כשיש בו תוכן
+    Login/
     Register/
     RegisterDetails/
     Home/
     Info/
     NotFound/         ← כל כתובת שלא קיימת
-  components/         ← רכיבים קטנים שחוזרים (למשל ErrorMessage)
+  components/         ← רכיבים קטנים שחוזרים (Form, FormField, ErrorMessage, AuthLayout, PopupWindow...)
 ```
 
 ## כתובות
