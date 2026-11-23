@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import {
   LOGIN_PATH,
+  HOME_SECTION,
   INFO_SECTION,
   TODOS_SECTION,
   POSTS_SECTION,
@@ -10,8 +11,9 @@ import {
 import './HomeNavigation.css';
 
 const HOME_NAVIGATION_ITEMS = [
+  { label: 'דף הבית', path: HOME_SECTION, isAvailable: true },
   { label: 'פרטים', path: INFO_SECTION, isAvailable: true },
-  { label: 'משימות', path: TODOS_SECTION, isAvailable: false },
+  { label: 'משימות', path: TODOS_SECTION, isAvailable: true },
   { label: 'פוסטים', path: POSTS_SECTION, isAvailable: false },
   { label: 'אלבומים', path: ALBUMS_SECTION, isAvailable: false },
 ];

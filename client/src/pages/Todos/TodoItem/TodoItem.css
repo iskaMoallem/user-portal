@@ -1,0 +1,38 @@
+.todo-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: var(--space-md);
+  align-items: center;
+  padding: 12px var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item-id {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.todo-item-title {
+  overflow-wrap: anywhere;
+}
+
+.todo-item-title-completed {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.todo-item-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.todo-item-checkbox:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

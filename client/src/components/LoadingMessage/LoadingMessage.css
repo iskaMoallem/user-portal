@@ -1,0 +1,7 @@
+.loading-message {
+  margin: 0;
+  padding: var(--space-lg) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  animation: fade-in 0.25s ease both;
+}

@@ -1,0 +1,21 @@
+import TodoItem from '../TodoItem/TodoItem';
+import './TodoList.css';
+
+function TodoList({ todos, emptyListMessage, isTodoLocked, onToggleCompleted }) {
+  if (todos.length === 0) {
+    return <p className="todo-list-empty">{emptyListMessage}</p>;
+  }
+
+  const todoRows = todos.map((todo) => (
+    <TodoItem
+      key={todo.id}
+      todo={todo}
+      isLocked={isTodoLocked(todo.id)}
+      onToggleCompleted={onToggleCompleted}
+    />
+  ));
+
+  return <ul className="todo-list">{todoRows}</ul>;
+}
+
+export default TodoList;

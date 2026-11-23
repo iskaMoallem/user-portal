@@ -10,12 +10,16 @@ function useForm(initialValues, submitAction) {
     setFormValues((previousValues) => ({ ...previousValues, [name]: value }));
   }
 
+  function resetFormValues() {
+    setFormValues(initialValues);
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setErrorMessage('');
     setIsSubmitting(true);
     try {
-      await submitAction(formValues);
+      await submitAction(formValues, resetFormValues);
     } catch (error) {
       setErrorMessage(error.message);
     } finally {

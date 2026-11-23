@@ -15,8 +15,12 @@ const ALBUMS_SECTION = 'albums';
 
 const RESERVED_USERNAMES = [LOGIN_SEGMENT, REGISTER_SEGMENT];
 
+function buildUserSectionPath(username, section) {
+  return `/${username}/${section}`;
+}
+
 function buildHomePath(username) {
-  return `/${username}/${HOME_SECTION}`;
+  return buildUserSectionPath(username, HOME_SECTION);
 }
 
 export {
@@ -31,5 +35,6 @@ export {
   POSTS_SECTION,
   ALBUMS_SECTION,
   RESERVED_USERNAMES,
+  buildUserSectionPath,
   buildHomePath,
 };

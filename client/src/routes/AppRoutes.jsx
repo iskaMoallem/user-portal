@@ -9,12 +9,14 @@ import {
   USER_PATH,
   HOME_SECTION,
   INFO_SECTION,
+  TODOS_SECTION,
 } from './appPaths';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
 import RegisterDetails from '../pages/RegisterDetails/RegisterDetails';
 import Home from '../pages/Home/Home';
 import Info from '../pages/Info/Info';
+import Todos from '../pages/Todos/Todos';
 import NotFound from '../pages/NotFound/NotFound';
 
 const appRoutes = [
@@ -37,6 +39,7 @@ const appRoutes = [
           { index: true, element: <Navigate to={HOME_SECTION} replace /> },
           { path: HOME_SECTION, element: null },
           { path: INFO_SECTION, element: <Info /> },
+          { path: TODOS_SECTION, element: <Todos /> },
         ],
       },
     ],
