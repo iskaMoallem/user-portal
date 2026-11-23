@@ -32,10 +32,15 @@ client/src/
   routes/
     AppRoutes.jsx     ← מערך כל הכתובות (useRoutes)
     ProtectedRoute.jsx← השומר על הדפים הפנימיים
+    GuestRoute.jsx    ← השומר על דפי ההתחברות וההרשמה (רק לא מחובר)
+    RootRedirect.jsx  ← מפנה את הכתובת הראשית לפי מצב
+    appPaths.js       ← כל הכתובות של האתר במקום אחד + בניית הכתובת של דף הבית
   context/
-    UserContext.jsx   ← המשתמש המחובר + login / logout
+    UserContext.js    ← יוצר את הקופסה המשותפת בלבד (createContext)
+    UserProvider.jsx  ← המשתמש המחובר + login / logout
   api/
     apiRequest.js     ← הפונקציה היחידה שמדברת עם השרת
+    usersApi.js       ← פעולות על משתמשים (עוברות דרך apiRequest)
   hooks/              ← Custom Hooks גנריים
   pages/
     Login/            (Login.jsx + Login.css)
@@ -43,6 +48,7 @@ client/src/
     RegisterDetails/
     Home/
     Info/
+    NotFound/         ← כל כתובת שלא קיימת
   components/         ← רכיבים קטנים שחוזרים (למשל ErrorMessage)
 ```
 

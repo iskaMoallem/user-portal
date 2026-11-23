@@ -1,23 +1,47 @@
-import { Navigate, useRoutes } from 'react-router-dom';
+import { useRoutes } from 'react-router-dom';
+import ProtectedRoute from './ProtectedRoute';
+import GuestRoute from './GuestRoute';
+import RootRedirect from './RootRedirect';
+import {
+  ROOT_PATH,
+  LOGIN_PATH,
+  REGISTER_PATH,
+  REGISTER_DETAILS_PATH,
+  USER_PATH,
+  HOME_SECTION,
+  INFO_SECTION,
+} from './appPaths';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
 import RegisterDetails from '../pages/RegisterDetails/RegisterDetails';
 import Home from '../pages/Home/Home';
 import Info from '../pages/Info/Info';
+import NotFound from '../pages/NotFound/NotFound';
 
 const appRoutes = [
-  { path: '/', element: <Navigate to="/login" replace /> },
-  { path: '/login', element: <Login /> },
-  { path: '/register', element: <Register /> },
-  { path: '/register/details', element: <RegisterDetails /> },
+  { path: ROOT_PATH, element: <RootRedirect /> },
   {
-    path: '/:username',
-    element: <Home />,
+    element: <GuestRoute />,
     children: [
-      { path: 'home', element: null },
-      { path: 'info', element: <Info /> },
+      { path: LOGIN_PATH, element: <Login /> },
+      { path: REGISTER_PATH, element: <Register /> },
+      { path: REGISTER_DETAILS_PATH, element: <RegisterDetails /> },
     ],
   },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: USER_PATH,
+        element: <Home />,
+        children: [
+          { path: HOME_SECTION, element: null },
+          { path: INFO_SECTION, element: <Info /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <NotFound /> },
 ];
 
 function AppRoutes() {

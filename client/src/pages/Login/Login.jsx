@@ -1,29 +1,47 @@
-import { useEffect, useState } from 'react';
-import apiRequest from '../../api/apiRequest';
+import { Link } from 'react-router-dom';
+import { fetchUserByUsername } from '../../api/usersApi';
+import AuthLayout from '../../components/AuthLayout/AuthLayout';
+import FormField from '../../components/FormField/FormField';
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
+import useFormFields from '../../hooks/useFormFields';
+import useFormSubmit from '../../hooks/useFormSubmit';
+import useEnterUserHome from '../../hooks/useEnterUserHome';
+import { REGISTER_PATH } from '../../routes/appPaths';
 import './Login.css';
 
-function Login() {
-  // בדיקה זמנית של שלב 3 – תימחק בשלב 6
-  const [errorMessage, setErrorMessage] = useState('');
+const EMPTY_LOGIN_FORM = { username: '', password: '' };
+const WRONG_CREDENTIALS_MESSAGE = 'שם משתמש או סיסמה שגויים';
 
-  useEffect(() => {
-    async function printAllUsers() {
-      try {
-        const users = await apiRequest('GET', '/users');
-        console.log(users);
-      } catch (error) {
-        setErrorMessage(error.message);
-      }
+function isPasswordCorrect(user, password) {
+  return user !== undefined && user.password === password;
+}
+
+function Login() {
+  const { formValues, handleFieldChange } = useFormFields(EMPTY_LOGIN_FORM);
+  const enterUserHome = useEnterUserHome();
+
+  async function logInUser() {
+    const user = await fetchUserByUsername(formValues.username);
+    if (!isPasswordCorrect(user, formValues.password)) {
+      throw new Error(WRONG_CREDENTIALS_MESSAGE);
     }
-    printAllUsers();
-  }, []);
+    enterUserHome(user);
+  }
+
+  const { errorMessage, isSubmitting, handleSubmit } = useFormSubmit(logInUser);
 
   return (
-    <div>
-      <h1>Login</h1>
-      <ErrorMessage message={errorMessage} />
-    </div>
+    <AuthLayout title="התחברות">
+      <form onSubmit={handleSubmit}>
+        <FormField label="שם משתמש" name="username" value={formValues.username} onChange={handleFieldChange} />
+        <FormField label="סיסמה" name="password" type="password" value={formValues.password} onChange={handleFieldChange} />
+        <ErrorMessage message={errorMessage} />
+        <button type="submit" disabled={isSubmitting}>כניסה</button>
+      </form>
+      <p>
+        אין לך חשבון? <Link to={REGISTER_PATH}>להרשמה</Link>
+      </p>
+    </AuthLayout>
   );
 }
 
