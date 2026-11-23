@@ -1,6 +1,8 @@
 import { PASSWORD_REQUIREMENTS } from './passwordRequirementsList';
 import './PasswordRequirements.css';
 
+const PASSWORD_REQUIREMENTS_TITLE = 'דרישות הסיסמה:';
+
 function PasswordRequirements({ password }) {
   const requirementItems = PASSWORD_REQUIREMENTS.map((requirement) => {
     const isMet = requirement.isMetBy(password);
@@ -13,7 +15,12 @@ function PasswordRequirements({ password }) {
     );
   });
 
-  return <ul className="password-requirements">{requirementItems}</ul>;
+  return (
+    <div className="password-requirements">
+      <p className="password-requirements-title">{PASSWORD_REQUIREMENTS_TITLE}</p>
+      <ul className="password-requirements-list">{requirementItems}</ul>
+    </div>
+  );
 }
 
 export default PasswordRequirements;
