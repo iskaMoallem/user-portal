@@ -6,35 +6,40 @@
   min-height: 100vh;
   padding: 24px 16px;
   text-align: center;
+  animation: fade-in 0.4s ease both;
 }
 
 .not-found-code {
   margin: 0;
-  font-size: 7rem;
-  font-weight: bold;
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  font-weight: 400;
   line-height: 1;
-  color: #2f5bd3;
+  color: var(--color-primary);
 }
 
 .not-found-title {
   margin: 16px 0 8px;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
 }
 
 .not-found-text {
   max-width: 360px;
-  margin: 0 0 24px;
-  color: #666;
+  margin: 0 0 28px;
+  color: var(--color-text-muted);
 }
 
 .not-found-link {
-  padding: 10px 24px;
-  color: #fff;
-  text-decoration: none;
-  background-color: #2f5bd3;
-  border-radius: 4px;
+  padding: 11px 24px;
+  font-weight: 500;
+  color: var(--color-button-text);
+  background-color: var(--color-button-bg);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
 }
 
 .not-found-link:hover {
-  background-color: #2448a8;
+  color: var(--color-button-text);
+  text-decoration: none;
+  background-color: var(--color-button-bg-hover);
 }
