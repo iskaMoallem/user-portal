@@ -1,6 +1,6 @@
 .todo-item {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 48px 1fr auto auto;
   gap: var(--space-md);
   align-items: center;
   padding: 12px var(--space-xs);
@@ -30,6 +30,20 @@
   height: 18px;
   accent-color: var(--color-primary);
   cursor: pointer;
+}
+
+.todo-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.todo-item-edit-button {
+  color: var(--color-primary);
+}
+
+.todo-item-edit-button:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
 }
 
 .todo-item-checkbox:disabled {

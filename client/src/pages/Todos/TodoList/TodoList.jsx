@@ -1,7 +1,7 @@
 import TodoItem from '../TodoItem/TodoItem';
 import './TodoList.css';
 
-function TodoList({ todos, emptyListMessage, isTodoLocked, onToggleCompleted }) {
+function TodoList({ todos, emptyListMessage, isTodoLocked, onUpdateTodo, onDeleteTodo }) {
   if (todos.length === 0) {
     return <p className="todo-list-empty">{emptyListMessage}</p>;
   }
@@ -11,7 +11,8 @@ function TodoList({ todos, emptyListMessage, isTodoLocked, onToggleCompleted }) 
       key={todo.id}
       todo={todo}
       isLocked={isTodoLocked(todo.id)}
-      onToggleCompleted={onToggleCompleted}
+      onUpdateTodo={onUpdateTodo}
+      onDeleteTodo={onDeleteTodo}
     />
   ));
 

@@ -5,13 +5,21 @@ import './AddTodoForm.css';
 const ADD_TODO_FIELDS = [{ label: 'משימה חדשה', name: 'title' }];
 const ADD_TODO_BUTTON_TEXT = 'הוספה';
 
+function throwIfTitleInvalid(title) {
+  const titleError = findTodoTitleError(title);
+  if (titleError) {
+    throw new Error(titleError);
+  }
+}
+
+function buildNewTodo(title) {
+  return { title, completed: false };
+}
+
 function AddTodoForm({ onAddTodo }) {
   async function submitNewTodo({ title }, resetFormValues) {
-    const titleError = findTodoTitleError(title);
-    if (titleError) {
-      throw new Error(titleError);
-    }
-    const isAdded = await onAddTodo({ title, completed: false });
+    throwIfTitleInvalid(title);
+    const isAdded = await onAddTodo(buildNewTodo(title));
     if (isAdded) {
       resetFormValues();
     }

@@ -21,4 +21,6 @@ const TODO_SORT_OPTIONS = [
   { field: 'completed', label: 'מצב ביצוע', compareType: 'boolean' },
 ];
 
-export { TODO_SEARCH_CRITERIA, TODO_SORT_OPTIONS };
+const TODO_EDITABLE_FIELDS = ['title', 'completed'];
+
+export { TODO_SEARCH_CRITERIA, TODO_SORT_OPTIONS, TODO_EDITABLE_FIELDS };

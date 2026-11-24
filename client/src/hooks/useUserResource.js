@@ -1,16 +1,30 @@
 import { useEffect, useState } from 'react';
-import { fetchItemsByUserId, createItem, updateItemFields } from '../api/resourceApi';
+import { fetchItemsByUserId, createItem, updateItemFields, deleteItem } from '../api/resourceApi';
+import { pickFields, pickChangedFields } from '../utils/pickFields';
 import useCurrentUser from './useCurrentUser';
+
+function findItemById(items, itemId) {
+  return items.find((item) => item.id === itemId);
+}
+
+function hasNoFields(fields) {
+  return Object.keys(fields).length === 0;
+}
 
 function replaceItemById(items, updatedItem) {
   return items.map((item) => (item.id === updatedItem.id ? updatedItem : item));
 }
 
-function useUserResource(resourceName) {
+function removeItemById(items, itemId) {
+  return items.filter((item) => item.id !== itemId);
+}
+
+function useUserResource(resourceName, editableFields) {
   const { currentUser } = useCurrentUser();
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [hasLoadingFailed, setHasLoadingFailed] = useState(false);
   const [lockedItemIds, setLockedItemIds] = useState([]);
 
   async function loadUserItems() {
@@ -19,6 +33,7 @@ function useUserResource(resourceName) {
       setItems(userItems);
     } catch (error) {
       setErrorMessage(error.message);
+      setHasLoadingFailed(true);
     } finally {
       setIsLoading(false);
     }
@@ -67,14 +82,35 @@ function useUserResource(resourceName) {
     });
   }
 
-  function updateItem(itemId, changedFields) {
+  async function updateItem(itemId, requestedFields) {
+    const allowedFields = pickFields(requestedFields, editableFields);
+    const changedFields = pickChangedFields(findItemById(items, itemId), allowedFields);
+    if (hasNoFields(changedFields)) {
+      return true;
+    }
     return runLockedItemRequest(itemId, async () => {
       const updatedItem = await updateItemFields(resourceName, itemId, changedFields);
       setItems((previousItems) => replaceItemById(previousItems, updatedItem));
     });
   }
 
-  return { items, isLoading, errorMessage, isItemLocked, addItem, updateItem };
+  function removeItem(itemId) {
+    return runLockedItemRequest(itemId, async () => {
+      await deleteItem(resourceName, itemId);
+      setItems((previousItems) => removeItemById(previousItems, itemId));
+    });
+  }
+
+  return {
+    items,
+    isLoading,
+    hasLoadingFailed,
+    errorMessage,
+    isItemLocked,
+    addItem,
+    updateItem,
+    removeItem,
+  };
 }
 
 export default useUserResource;

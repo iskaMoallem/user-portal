@@ -6,7 +6,7 @@ import useUserResource from '../../hooks/useUserResource';
 import useSearchAndSort from '../../hooks/useSearchAndSort';
 import AddTodoForm from './AddTodoForm/AddTodoForm';
 import TodoList from './TodoList/TodoList';
-import { TODO_SEARCH_CRITERIA, TODO_SORT_OPTIONS } from './todosConfig';
+import { TODO_SEARCH_CRITERIA, TODO_SORT_OPTIONS, TODO_EDITABLE_FIELDS } from './todosConfig';
 import './Todos.css';
 
 const TODOS_RESOURCE = 'todos';
@@ -22,11 +22,13 @@ function Todos() {
   const {
     items: todos,
     isLoading,
+    hasLoadingFailed,
     errorMessage,
     isItemLocked,
     addItem,
     updateItem,
-  } = useUserResource(TODOS_RESOURCE);
+    removeItem,
+  } = useUserResource(TODOS_RESOURCE, TODO_EDITABLE_FIELDS);
   const {
     displayedItems: displayedTodos,
     searchCriterion,
@@ -37,12 +39,7 @@ function Todos() {
     setSortField,
   } = useSearchAndSort(todos, TODOS_LIST_SETTINGS);
 
-  const hasLoadingFailed = Boolean(errorMessage) && todos.length === 0;
   const emptyListMessage = todos.length === 0 ? NO_TODOS_MESSAGE : NO_MATCHING_TODOS_MESSAGE;
-
-  function toggleTodoCompleted(todo) {
-    updateItem(todo.id, { completed: !todo.completed });
-  }
 
   function buildTodosContent() {
     if (isLoading) {
@@ -72,7 +69,8 @@ function Todos() {
           todos={displayedTodos}
           emptyListMessage={emptyListMessage}
           isTodoLocked={isItemLocked}
-          onToggleCompleted={toggleTodoCompleted}
+          onUpdateTodo={updateItem}
+          onDeleteTodo={removeItem}
         />
       </>
     );

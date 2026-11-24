@@ -154,6 +154,23 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* A smaller button, for actions inside a row */
+.button-small {
+  padding: 6px 14px;
+  font-size: var(--font-size-sm);
+}
+
+/* A light button: no fill, a soft border */
+.button-outline {
+  color: var(--color-text-muted);
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.button-outline:hover:not(:disabled) {
+  background-color: var(--color-bg);
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: none;
