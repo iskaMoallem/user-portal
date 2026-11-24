@@ -13,6 +13,14 @@ const TODOS_SECTION = 'todos';
 const POSTS_SECTION = 'posts';
 const ALBUMS_SECTION = 'albums';
 
+const ALL_POSTS_SEGMENT = 'all';
+const COMMENTS_SEGMENT = 'comments';
+const POST_ID_PARAM = 'postId';
+const POST_ID_ROUTE_SEGMENT = `:${POST_ID_PARAM}`;
+
+const MY_POSTS_SCOPE_PATH = POSTS_SECTION;
+const ALL_POSTS_SCOPE_PATH = `${POSTS_SECTION}/${ALL_POSTS_SEGMENT}`;
+
 const RESERVED_USERNAMES = [LOGIN_SEGMENT, REGISTER_SEGMENT];
 
 function buildUserSectionPath(username, section) {
@@ -21,6 +29,41 @@ function buildUserSectionPath(username, section) {
 
 function buildHomePath(username) {
   return buildUserSectionPath(username, HOME_SECTION);
+}
+
+function appendPostId(basePath, postId) {
+  return `${basePath}/${postId}`;
+}
+
+function appendComments(basePath) {
+  return `${basePath}/${COMMENTS_SEGMENT}`;
+}
+
+function buildPostCommentsRoutePath(scopePath) {
+  return appendComments(appendPostId(scopePath, POST_ID_ROUTE_SEGMENT));
+}
+
+function buildScopeRoutePaths(scopePath) {
+  return [
+    scopePath,
+    appendPostId(scopePath, POST_ID_ROUTE_SEGMENT),
+    buildPostCommentsRoutePath(scopePath),
+  ];
+}
+
+const POSTS_ROUTE_PATHS = [MY_POSTS_SCOPE_PATH, ALL_POSTS_SCOPE_PATH].flatMap(buildScopeRoutePaths);
+
+function buildPostsListPath(username, isAllPosts) {
+  const scopePath = isAllPosts ? ALL_POSTS_SCOPE_PATH : MY_POSTS_SCOPE_PATH;
+  return buildUserSectionPath(username, scopePath);
+}
+
+function buildPostPath(username, isAllPosts, postId) {
+  return appendPostId(buildPostsListPath(username, isAllPosts), postId);
+}
+
+function buildPostCommentsPath(username, isAllPosts, postId) {
+  return appendComments(buildPostPath(username, isAllPosts, postId));
 }
 
 export {
@@ -34,7 +77,15 @@ export {
   TODOS_SECTION,
   POSTS_SECTION,
   ALBUMS_SECTION,
+  POST_ID_PARAM,
+  MY_POSTS_SCOPE_PATH,
+  ALL_POSTS_SCOPE_PATH,
+  POSTS_ROUTE_PATHS,
   RESERVED_USERNAMES,
   buildUserSectionPath,
   buildHomePath,
+  buildPostCommentsRoutePath,
+  buildPostsListPath,
+  buildPostPath,
+  buildPostCommentsPath,
 };

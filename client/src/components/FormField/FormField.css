@@ -24,6 +24,11 @@
     box-shadow var(--transition-fast);
 }
 
+textarea.form-field-input {
+  min-height: 96px;
+  resize: vertical;
+}
+
 .form-field-input:hover {
   border-color: var(--color-input-border-hover);
 }

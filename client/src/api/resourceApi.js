@@ -8,8 +8,17 @@ function buildItemPath(resourceName, itemId) {
   return `${buildResourcePath(resourceName)}/${itemId}`;
 }
 
-function fetchItemsByUserId(resourceName, userId) {
-  return apiRequest('GET', `${buildResourcePath(resourceName)}?userId=${userId}`);
+function buildFieldFilterQuery(fieldName, fieldValue) {
+  return new URLSearchParams({ [fieldName]: fieldValue }).toString();
+}
+
+function fetchAllItems(resourceName) {
+  return apiRequest('GET', buildResourcePath(resourceName));
+}
+
+function fetchItemsByField(resourceName, fieldName, fieldValue) {
+  const filterQuery = buildFieldFilterQuery(fieldName, fieldValue);
+  return apiRequest('GET', `${buildResourcePath(resourceName)}?${filterQuery}`);
 }
 
 function createItem(resourceName, newItem) {
@@ -24,4 +33,10 @@ function deleteItem(resourceName, itemId) {
   return apiRequest('DELETE', buildItemPath(resourceName, itemId));
 }
 
-export { fetchItemsByUserId, createItem, updateItemFields, deleteItem };
+export {
+  fetchAllItems,
+  fetchItemsByField,
+  createItem,
+  updateItemFields,
+  deleteItem,
+};

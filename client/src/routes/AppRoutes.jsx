@@ -10,6 +10,7 @@ import {
   HOME_SECTION,
   INFO_SECTION,
   TODOS_SECTION,
+  POSTS_ROUTE_PATHS,
 } from './appPaths';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
@@ -17,7 +18,13 @@ import RegisterDetails from '../pages/RegisterDetails/RegisterDetails';
 import Home from '../pages/Home/Home';
 import Info from '../pages/Info/Info';
 import Todos from '../pages/Todos/Todos';
+import Posts from '../pages/Posts/Posts';
 import NotFound from '../pages/NotFound/NotFound';
+
+const postsRoutes = POSTS_ROUTE_PATHS.map((postsRoutePath) => ({
+  path: postsRoutePath,
+  element: <Posts />,
+}));
 
 const appRoutes = [
   {
@@ -40,6 +47,7 @@ const appRoutes = [
           { path: HOME_SECTION, element: null },
           { path: INFO_SECTION, element: <Info /> },
           { path: TODOS_SECTION, element: <Todos /> },
+          ...postsRoutes,
         ],
       },
     ],

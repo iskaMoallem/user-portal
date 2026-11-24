@@ -1,0 +1,13 @@
+.post-comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  animation: fade-in 0.25s ease both;
+}
+
+.post-comments-title {
+  margin: 0;
+  font-size: var(--font-size-md);
+}

@@ -1,9 +1,10 @@
+import EmptyListMessage from '../../../components/EmptyListMessage/EmptyListMessage';
 import TodoItem from '../TodoItem/TodoItem';
 import './TodoList.css';
 
 function TodoList({ todos, emptyListMessage, isTodoLocked, onUpdateTodo, onDeleteTodo }) {
   if (todos.length === 0) {
-    return <p className="todo-list-empty">{emptyListMessage}</p>;
+    return <EmptyListMessage message={emptyListMessage} />;
   }
 
   const todoRows = todos.map((todo) => (

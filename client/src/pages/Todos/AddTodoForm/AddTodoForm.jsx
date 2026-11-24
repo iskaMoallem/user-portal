@@ -1,33 +1,28 @@
-import Form from '../../../components/Form/Form';
-import { findTodoTitleError } from '../../../validation/todoRules';
+import ItemForm from '../../../components/ItemForm/ItemForm';
+import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/todoRules';
 import './AddTodoForm.css';
 
 const ADD_TODO_FIELDS = [{ label: 'משימה חדשה', name: 'title' }];
 const ADD_TODO_BUTTON_TEXT = 'הוספה';
-
-function throwIfTitleInvalid(title) {
-  const titleError = findTodoTitleError(title);
-  if (titleError) {
-    throw new Error(titleError);
-  }
-}
 
 function buildNewTodo(title) {
   return { title, completed: false };
 }
 
 function AddTodoForm({ onAddTodo }) {
-  async function submitNewTodo({ title }, resetFormValues) {
-    throwIfTitleInvalid(title);
-    const isAdded = await onAddTodo(buildNewTodo(title));
-    if (isAdded) {
-      resetFormValues();
-    }
+  function addNewTodo({ title }) {
+    return onAddTodo(buildNewTodo(title));
   }
 
   return (
     <div className="add-todo-form">
-      <Form fields={ADD_TODO_FIELDS} submitAction={submitNewTodo} submitText={ADD_TODO_BUTTON_TEXT} />
+      <ItemForm
+        fields={ADD_TODO_FIELDS}
+        fieldErrorFinders={TODO_FIELD_ERROR_FINDERS}
+        submitText={ADD_TODO_BUTTON_TEXT}
+        onSubmit={addNewTodo}
+        shouldResetOnSuccess
+      />
     </div>
   );
 }

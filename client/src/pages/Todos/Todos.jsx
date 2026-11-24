@@ -1,13 +1,14 @@
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
 import LoadingMessage from '../../components/LoadingMessage/LoadingMessage';
+import PageSection from '../../components/PageSection/PageSection';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import SortSelect from '../../components/SortSelect/SortSelect';
+import Toolbar from '../../components/Toolbar/Toolbar';
 import useUserResource from '../../hooks/useUserResource';
 import useSearchAndSort from '../../hooks/useSearchAndSort';
 import AddTodoForm from './AddTodoForm/AddTodoForm';
 import TodoList from './TodoList/TodoList';
 import { TODO_SEARCH_CRITERIA, TODO_SORT_OPTIONS, TODO_EDITABLE_FIELDS } from './todosConfig';
-import './Todos.css';
 
 const TODOS_RESOURCE = 'todos';
 const TODOS_TITLE = 'משימות';
@@ -51,7 +52,7 @@ function Todos() {
     return (
       <>
         <AddTodoForm onAddTodo={addItem} />
-        <div className="todos-toolbar">
+        <Toolbar>
           <SearchBar
             searchCriterion={searchCriterion}
             searchCriteria={TODO_SEARCH_CRITERIA}
@@ -64,7 +65,7 @@ function Todos() {
             selectedField={sortField}
             onSortFieldChange={setSortField}
           />
-        </div>
+        </Toolbar>
         <TodoList
           todos={displayedTodos}
           emptyListMessage={emptyListMessage}
@@ -77,11 +78,10 @@ function Todos() {
   }
 
   return (
-    <section className="todos-page">
-      <h2>{TODOS_TITLE}</h2>
+    <PageSection title={TODOS_TITLE}>
       <ErrorMessage message={errorMessage} />
       {buildTodosContent()}
-    </section>
+    </PageSection>
   );
 }
 

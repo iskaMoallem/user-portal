@@ -1,0 +1,10 @@
+.item-form-stacked form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.item-form-stacked .form-field,
+.item-form-stacked .error-message {
+  flex-basis: 100%;
+}
