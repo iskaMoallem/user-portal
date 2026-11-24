@@ -10,6 +10,8 @@ import {
 } from '../../../routes/appPaths';
 import './HomeNavigation.css';
 
+const LOGOUT_TEXT = 'התנתקות';
+
 const HOME_NAVIGATION_ITEMS = [
   { label: 'דף הבית', path: HOME_SECTION, isAvailable: true },
   { label: 'פרטים', path: INFO_SECTION, isAvailable: true },
@@ -47,7 +49,7 @@ function HomeNavigation() {
     <nav className="home-nav">
       {sectionButtons}
       <button className="home-nav-button home-nav-logout" onClick={logOutUser}>
-        התנתקות
+        {LOGOUT_TEXT}
       </button>
     </nav>
   );
