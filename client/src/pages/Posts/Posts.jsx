@@ -40,6 +40,20 @@ function findPostByRouteId(posts, routePostId) {
   return posts.find((post) => String(post.id) === routePostId);
 }
 
+function buildPostSelectionPath(username, isAllPosts, clickedPostId, selectedPostId) {
+  if (clickedPostId === selectedPostId) {
+    return buildPostsListPath(username, isAllPosts);
+  }
+  return buildPostPath(username, isAllPosts, clickedPostId);
+}
+
+function buildCommentsTogglePath(username, isAllPosts, postId, isCommentsOpen) {
+  if (isCommentsOpen) {
+    return buildPostPath(username, isAllPosts, postId);
+  }
+  return buildPostCommentsPath(username, isAllPosts, postId);
+}
+
 function Posts() {
   const navigate = useNavigate();
   const { currentUser } = useCurrentUser();
@@ -75,27 +89,16 @@ function Posts() {
   const isListReady = !isLoading && !hasLoadingFailed;
   const selectedPost = findPostByRouteId(scopePosts, selectedPostId);
   const isSelectedPostMissing = isListReady && selectedPostId !== undefined && !selectedPost;
-
-  function buildSelectionPath(postId) {
-    if (postId === selectedPost?.id) {
-      return buildPostsListPath(currentUser.username, isAllPosts);
-    }
-    return buildPostPath(currentUser.username, isAllPosts, postId);
-  }
+  const postNotFoundMessage = isSelectedPostMissing ? POST_NOT_FOUND_MESSAGE : '';
 
   function togglePostSelection(postId) {
-    navigate(buildSelectionPath(postId));
-  }
-
-  function buildCommentsTogglePath() {
-    if (isCommentsOpen) {
-      return buildPostPath(currentUser.username, isAllPosts, selectedPost.id);
-    }
-    return buildPostCommentsPath(currentUser.username, isAllPosts, selectedPost.id);
+    navigate(buildPostSelectionPath(currentUser.username, isAllPosts, postId, selectedPost?.id));
   }
 
   function toggleSelectedPostComments() {
-    navigate(buildCommentsTogglePath());
+    navigate(
+      buildCommentsTogglePath(currentUser.username, isAllPosts, selectedPost.id, isCommentsOpen),
+    );
   }
 
   function addPost(formValues) {
@@ -174,7 +177,7 @@ function Posts() {
       {buildSearchToolbar()}
       <PostsScopeLinks isAllPosts={isAllPosts} />
       <ErrorMessage message={errorMessage} />
-      <ErrorMessage message={isSelectedPostMissing ? POST_NOT_FOUND_MESSAGE : ''} />
+      <ErrorMessage message={postNotFoundMessage} />
       {buildPostsContent()}
     </PageSection>
   );

@@ -8,6 +8,8 @@ function buildItemClassName(isSelected) {
 }
 
 function PostListItem({ post, isSelected, onToggleSelect, details }) {
+  const selectButtonText = isSelected ? CLOSE_TEXT : SELECT_TEXT;
+
   function toggleThisPost() {
     onToggleSelect(post.id);
   }
@@ -18,7 +20,7 @@ function PostListItem({ post, isSelected, onToggleSelect, details }) {
         <span className="post-list-item-id">{post.id}</span>
         <span className="post-list-item-title">{post.title}</span>
         <button className="button-small button-outline" onClick={toggleThisPost}>
-          {isSelected ? CLOSE_TEXT : SELECT_TEXT}
+          {selectButtonText}
         </button>
       </div>
       {details}

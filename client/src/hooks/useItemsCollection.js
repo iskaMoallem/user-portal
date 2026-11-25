@@ -30,6 +30,11 @@ function hasNoFields(fields) {
   return Object.keys(fields).length === 0;
 }
 
+function findChangedEditableFields(item, requestedFields, editableFields) {
+  const editableRequestedFields = pickFields(requestedFields, editableFields);
+  return pickChangedFields(item, editableRequestedFields);
+}
+
 function replaceItemById(items, updatedItem) {
   return items.map((item) => (item.id === updatedItem.id ? updatedItem : item));
 }
@@ -114,11 +119,15 @@ function useItemsCollection(
     }
   }
 
+  function rejectChange() {
+    setErrorMessage(CHANGE_NOT_ALLOWED_MESSAGE);
+    return false;
+  }
+
   async function runPermittedItemRequest(itemId, sendRequest) {
     const item = findItemById(items, itemId);
     if (!item || !canChangeItem(item)) {
-      setErrorMessage(CHANGE_NOT_ALLOWED_MESSAGE);
-      return false;
+      return rejectChange();
     }
     return runLockedItemRequest(itemId, sendRequest);
   }
@@ -131,8 +140,11 @@ function useItemsCollection(
   }
 
   async function updateItem(itemId, requestedFields) {
-    const allowedFields = pickFields(requestedFields, editableFields);
-    const changedFields = pickChangedFields(findItemById(items, itemId), allowedFields);
+    const item = findItemById(items, itemId);
+    if (!item) {
+      return rejectChange();
+    }
+    const changedFields = findChangedEditableFields(item, requestedFields, editableFields);
     if (hasNoFields(changedFields)) {
       return true;
     }

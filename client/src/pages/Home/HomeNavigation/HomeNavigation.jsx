@@ -24,6 +24,21 @@ function buildSectionLinkClassName({ isActive }) {
   return isActive ? 'home-nav-button home-nav-button-active' : 'home-nav-button';
 }
 
+function buildSectionButton(section) {
+  if (!section.isAvailable) {
+    return (
+      <button key={section.path} className="home-nav-button" disabled>
+        {section.label}
+      </button>
+    );
+  }
+  return (
+    <NavLink key={section.path} to={section.path} className={buildSectionLinkClassName}>
+      {section.label}
+    </NavLink>
+  );
+}
+
 function HomeNavigation() {
   const { logout } = useCurrentUser();
   const navigate = useNavigate();
@@ -33,17 +48,7 @@ function HomeNavigation() {
     navigate(LOGIN_PATH, { replace: true });
   }
 
-  const sectionButtons = HOME_NAVIGATION_ITEMS.map((section) =>
-    section.isAvailable ? (
-      <NavLink key={section.path} to={section.path} className={buildSectionLinkClassName}>
-        {section.label}
-      </NavLink>
-    ) : (
-      <button key={section.path} className="home-nav-button" disabled>
-        {section.label}
-      </button>
-    ),
-  );
+  const sectionButtons = HOME_NAVIGATION_ITEMS.map(buildSectionButton);
 
   return (
     <nav className="home-nav">

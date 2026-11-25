@@ -23,6 +23,7 @@ function PostDetails({
 }) {
   const { isEditing, startEditing, cancelEditing, saveChanges } = useInlineEdit(onUpdatePost);
   const editInitialValues = { body: post.body };
+  const commentsButtonText = isCommentsOpen ? HIDE_COMMENTS_TEXT : SHOW_COMMENTS_TEXT;
 
   function buildBodyArea() {
     if (isEditing) {
@@ -62,7 +63,7 @@ function PostDetails({
       {buildBodyArea()}
       <div className="post-details-actions">
         <button className="button-small" onClick={onToggleComments}>
-          {isCommentsOpen ? HIDE_COMMENTS_TEXT : SHOW_COMMENTS_TEXT}
+          {commentsButtonText}
         </button>
         {buildOwnerActions()}
       </div>
