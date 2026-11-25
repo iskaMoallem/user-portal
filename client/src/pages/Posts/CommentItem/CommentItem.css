@@ -26,7 +26,20 @@
   color: var(--color-text-muted);
 }
 
-.comment-item-body {
+.comment-item-body,
+.comment-item-editor {
   grid-column: 1 / -1;
+}
+
+.comment-item-body {
   white-space: pre-line;
+}
+
+/* The owner's buttons take their own row, at the end of the comment */
+.comment-item-actions {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
 }

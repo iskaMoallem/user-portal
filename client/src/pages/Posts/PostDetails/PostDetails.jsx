@@ -18,6 +18,7 @@ function PostDetails({
   isLocked,
   isCommentsOpen,
   onToggleComments,
+  onOpenComments,
   onUpdatePost,
   onDeletePost,
 }) {
@@ -71,7 +72,7 @@ function PostDetails({
         key={post.id}
         postId={post.id}
         isCommentsOpen={isCommentsOpen}
-        onOpenComments={onToggleComments}
+        onOpenComments={onOpenComments}
       />
     </div>
   );

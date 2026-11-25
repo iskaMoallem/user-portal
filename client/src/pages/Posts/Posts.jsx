@@ -101,6 +101,10 @@ function Posts() {
     );
   }
 
+  function openSelectedPostComments() {
+    navigate(buildPostCommentsPath(currentUser.username, isAllPosts, selectedPost.id));
+  }
+
   function addPost(formValues) {
     return addItem(buildNewPost(formValues, currentUser));
   }
@@ -128,6 +132,7 @@ function Posts() {
         isLocked={isItemLocked(selectedPost.id)}
         isCommentsOpen={isCommentsOpen}
         onToggleComments={toggleSelectedPostComments}
+        onOpenComments={openSelectedPostComments}
         onUpdatePost={updateSelectedPost}
         onDeletePost={deleteSelectedPost}
       />

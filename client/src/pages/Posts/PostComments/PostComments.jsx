@@ -2,9 +2,15 @@ import ErrorMessage from '../../../components/ErrorMessage/ErrorMessage';
 import LoadingMessage from '../../../components/LoadingMessage/LoadingMessage';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import useItemsCollection from '../../../hooks/useItemsCollection';
+import isItemOwnedByUser from '../../../utils/isItemOwnedByUser';
 import CommentList from '../CommentList/CommentList';
 import AddCommentForm from '../AddCommentForm/AddCommentForm';
-import { COMMENTS_RESOURCE, COMMENTS_FILTER_FIELD, buildNewComment } from '../commentsConfig';
+import {
+  COMMENTS_RESOURCE,
+  COMMENTS_FILTER_FIELD,
+  COMMENT_EDITABLE_FIELDS,
+  buildNewComment,
+} from '../commentsConfig';
 import './PostComments.css';
 
 const COMMENTS_TITLE = 'תגובות';
@@ -12,15 +18,25 @@ const NO_COMMENTS_MESSAGE = 'אין תגובות להצגה';
 
 function PostComments({ postId, isCommentsOpen, onOpenComments }) {
   const { currentUser } = useCurrentUser();
+
+  function isCommentOwnedByCurrentUser(comment) {
+    return isItemOwnedByUser(comment, currentUser);
+  }
+
   const {
     items: comments,
     isLoading,
     hasLoadingFailed,
     errorMessage,
+    isItemLocked,
     addItem,
+    updateItem,
+    removeItem,
   } = useItemsCollection(COMMENTS_RESOURCE, {
     filterField: COMMENTS_FILTER_FIELD,
     filterValue: postId,
+    editableFields: COMMENT_EDITABLE_FIELDS,
+    canChangeItem: isCommentOwnedByCurrentUser,
     shouldLoad: isCommentsOpen,
   });
 
@@ -39,7 +55,16 @@ function PostComments({ postId, isCommentsOpen, onOpenComments }) {
     if (hasLoadingFailed) {
       return null;
     }
-    return <CommentList comments={comments} emptyListMessage={NO_COMMENTS_MESSAGE} />;
+    return (
+      <CommentList
+        comments={comments}
+        emptyListMessage={NO_COMMENTS_MESSAGE}
+        isCommentOwned={isCommentOwnedByCurrentUser}
+        isCommentLocked={isItemLocked}
+        onUpdateComment={updateItem}
+        onDeleteComment={removeItem}
+      />
+    );
   }
 
   function buildOpenComments() {
