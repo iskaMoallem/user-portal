@@ -4,6 +4,7 @@ import AuthLayout from '../../components/AuthLayout/AuthLayout';
 import Form from '../../components/Form/Form';
 import useEnterUserHome from '../../hooks/useEnterUserHome';
 import { REGISTER_PATH } from '../../routes/appPaths';
+import { REGISTER_DETAILS_FIELD_ERROR_FINDERS } from '../../validation/registerRules';
 
 const DETAILS_FIELDS = [
   { label: 'שם מלא', name: 'name' },
@@ -13,6 +14,12 @@ const DETAILS_FIELDS = [
   { label: 'עיר (רשות)', name: 'city', isRequired: false },
   { label: 'שם החברה (רשות)', name: 'companyName', isRequired: false },
 ];
+
+const BACK_TO_REGISTER = {
+  question: 'רוצה לשנות שם משתמש או סיסמה?',
+  linkText: 'חזרה להרשמה',
+  path: REGISTER_PATH,
+};
 
 function buildNewUser(credentials, detailsValues) {
   const { name, email, phone, street, city, companyName } = detailsValues;
@@ -41,8 +48,13 @@ function RegisterDetails() {
   }
 
   return (
-    <AuthLayout title="השלמת פרטים">
-      <Form fields={DETAILS_FIELDS} submitAction={saveNewUser} submitText="סיום הרשמה" />
+    <AuthLayout title="השלמת פרטים" switchLink={BACK_TO_REGISTER}>
+      <Form
+        fields={DETAILS_FIELDS}
+        fieldErrorFinders={REGISTER_DETAILS_FIELD_ERROR_FINDERS}
+        submitAction={saveNewUser}
+        submitText="סיום הרשמה"
+      />
     </AuthLayout>
   );
 }

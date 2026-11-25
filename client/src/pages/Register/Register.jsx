@@ -3,7 +3,7 @@ import { checkUsernameExists } from '../../api/usersApi';
 import AuthLayout from '../../components/AuthLayout/AuthLayout';
 import Form from '../../components/Form/Form';
 import PasswordRequirements from '../../components/PasswordRequirements/PasswordRequirements';
-import { findRegisterFormError } from '../../validation/registerRules';
+import { REGISTER_FIELD_ERROR_FINDERS, findRegisterFormError } from '../../validation/registerRules';
 import { LOGIN_PATH, REGISTER_DETAILS_PATH } from '../../routes/appPaths';
 
 function renderPasswordRequirements(formValues) {
@@ -39,7 +39,12 @@ function Register() {
 
   return (
     <AuthLayout title="הרשמה" switchLink={SWITCH_TO_LOGIN}>
-      <Form fields={REGISTER_FIELDS} submitAction={validateAndContinue} submitText="המשך" />
+      <Form
+        fields={REGISTER_FIELDS}
+        fieldErrorFinders={REGISTER_FIELD_ERROR_FINDERS}
+        submitAction={validateAndContinue}
+        submitText="המשך"
+      />
     </AuthLayout>
   );
 }
