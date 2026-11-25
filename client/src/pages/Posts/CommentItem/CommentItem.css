@@ -1,11 +1,15 @@
+/* Title and author share the first row, the body takes the full second row */
 .comment-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px var(--space-md);
+  flex-shrink: 0;
   padding: var(--space-sm) var(--space-md);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-inline-start: 3px solid var(--color-pastel-sky);
+  border-radius: var(--radius-input);
 }
 
 .comment-item p {
@@ -23,5 +27,6 @@
 }
 
 .comment-item-body {
+  grid-column: 1 / -1;
   white-space: pre-line;
 }

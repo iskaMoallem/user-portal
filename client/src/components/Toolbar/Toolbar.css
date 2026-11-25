@@ -4,3 +4,8 @@
   align-items: flex-end;
   gap: var(--space-md);
 }
+
+/* Every field in the toolbar shares the row, and wraps on narrow screens */
+.toolbar > .form-field {
+  flex: 1 1 160px;
+}

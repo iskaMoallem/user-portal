@@ -1,18 +1,24 @@
 .post-details {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md) var(--space-md);
+  gap: var(--space-md);
+  padding: 0 var(--space-md) var(--space-md);
 }
 
 .post-details-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
 }
 
+/* The post body sits on a white card, so it reads easily on the teal background */
 .post-details-body {
   margin: 0;
+  padding: var(--space-md);
   white-space: pre-line;
   overflow-wrap: anywhere;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
 }

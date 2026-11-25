@@ -8,3 +8,13 @@
   border-radius: var(--radius-card);
   animation: fade-in 0.4s ease both;
 }
+
+.page-section > h2 {
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 480px) {
+  .page-section {
+    padding: var(--space-md);
+  }
+}

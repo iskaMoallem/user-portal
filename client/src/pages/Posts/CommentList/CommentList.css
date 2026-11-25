@@ -1,8 +1,14 @@
+/* The list scrolls inside itself, so the "hide comments" button above it
+   and the add-comment form below it always stay close */
 .comment-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  max-height: min(50vh, 420px);
   margin: 0;
   padding: 0;
+  padding-inline-end: var(--space-xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
 }

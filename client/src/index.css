@@ -66,22 +66,6 @@
 
   /* ----- Motion ----- */
   --transition-fast: 0.15s ease;
-
-  /* ----- Temporary: old names still used by components that were not
-     redesigned yet. Delete this block once every component is done. ----- */
-  --color-surface-muted: var(--color-bg);
-  --color-input-border: var(--color-border);
-  --color-input-border-hover: var(--color-text-muted);
-  --color-button-bg: var(--color-primary);
-  --color-button-bg-hover: var(--color-primary-hover);
-  --color-button-text: var(--color-on-primary);
-  --font-body: var(--font-family);
-  --font-heading: var(--font-family);
-  --radius-sm: var(--radius-input);
-  --radius-md: var(--radius-input);
-  --radius-lg: var(--radius-card);
-  --shadow-sm: none;
-  --shadow-md: var(--shadow-soft);
 }
 
 /* =====================================================================
@@ -175,6 +159,12 @@ button:focus-visible,
 a:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+/* Thin, quiet scrollbars everywhere (popup, comment list...) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 @keyframes fade-in {

@@ -6,7 +6,7 @@
   padding: var(--space-md) var(--space-lg) var(--space-lg);
   background-color: var(--color-primary-soft);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-input);
   animation: fade-in 0.25s ease both;
 }
 

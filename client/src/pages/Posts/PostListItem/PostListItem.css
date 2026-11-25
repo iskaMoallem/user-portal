@@ -6,9 +6,14 @@
   border-bottom: none;
 }
 
+/* The selected post: soft teal background with a teal stripe on its start side */
 .post-list-item-selected {
+  margin: var(--space-xs) 0;
   background-color: var(--color-primary-soft);
-  border-radius: var(--radius-md);
+  border-bottom-color: transparent;
+  border-inline-start: 3px solid var(--color-primary);
+  border-radius: var(--radius-input);
+  animation: fade-in 0.25s ease both;
 }
 
 .post-list-item-row {
@@ -16,7 +21,13 @@
   grid-template-columns: 48px 1fr auto;
   gap: var(--space-md);
   align-items: center;
-  padding: 12px var(--space-xs);
+  padding: 12px var(--space-sm);
+  border-radius: var(--radius-input);
+  transition: background-color var(--transition-fast);
+}
+
+.post-list-item:not(.post-list-item-selected) .post-list-item-row:hover {
+  background-color: var(--color-bg);
 }
 
 .post-list-item-id {
@@ -31,4 +42,11 @@
 .post-list-item-selected .post-list-item-title {
   font-weight: var(--font-weight-medium);
   color: var(--color-primary);
+}
+
+@media (max-width: 480px) {
+  .post-list-item-row {
+    grid-template-columns: 32px 1fr auto;
+    gap: var(--space-sm);
+  }
 }
