@@ -77,6 +77,8 @@ function useItemsCollection(
   function clearItems() {
     setItems([]);
     setIsLoading(true);
+    setErrorMessage('');
+    setHasLoadingFailed(false);
   }
 
   useEffect(() => {
