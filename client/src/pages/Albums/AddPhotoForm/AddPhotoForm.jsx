@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/photoRules';
+import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_PHOTO_FIELDS, buildNewPhoto } from '../photosConfig';
 import './AddPhotoForm.css';
 

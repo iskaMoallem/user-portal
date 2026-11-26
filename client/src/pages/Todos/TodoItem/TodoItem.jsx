@@ -1,7 +1,7 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
-import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/todoRules';
+import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
 import './TodoItem.css';
 

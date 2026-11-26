@@ -1,6 +1,6 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
-import { POST_FIELD_ERROR_FINDERS } from '../../../validation/postRules';
+import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_POST_FIELDS } from '../postsConfig';
 import './AddPostForm.css';
 

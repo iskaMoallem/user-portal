@@ -1,5 +1,5 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import { ALBUM_FIELD_ERROR_FINDERS } from '../../../validation/albumRules';
+import { ALBUM_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_ALBUM_FIELDS } from '../albumsConfig';
 import './AddAlbumForm.css';
 

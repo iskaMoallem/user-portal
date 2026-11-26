@@ -1,7 +1,7 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
-import { POST_FIELD_ERROR_FINDERS } from '../../../validation/postRules';
+import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import PostComments from '../PostComments/PostComments';
 import { EDIT_POST_FIELDS } from '../postsConfig';
 import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';

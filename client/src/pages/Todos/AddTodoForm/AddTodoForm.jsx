@@ -1,5 +1,5 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/todoRules';
+import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import './AddTodoForm.css';
 
 const ADD_TODO_FIELDS = [{ label: 'משימה חדשה', name: 'title' }];
