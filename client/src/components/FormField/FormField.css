@@ -1,7 +1,7 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .form-field-label {
@@ -12,7 +12,7 @@
 
 .form-field-input {
   width: 100%;
-  padding: 10px 12px;
+  padding: 0.625rem 0.75rem;
   font: inherit;
   color: var(--color-text);
   background-color: var(--color-surface);
@@ -25,7 +25,7 @@
 }
 
 textarea.form-field-input {
-  min-height: 96px;
+  min-height: 6rem;
   resize: vertical;
 }
 

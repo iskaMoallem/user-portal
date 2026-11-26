@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: baseline;
-  gap: 2px var(--space-md);
+  gap: 0.125rem var(--space-md);
   flex-shrink: 0;
   padding: var(--space-sm) var(--space-md);
   background-color: var(--color-surface);

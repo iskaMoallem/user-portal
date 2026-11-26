@@ -1,6 +1,6 @@
 .photo-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
@@ -9,7 +9,7 @@
 
 @media (max-width: 480px) {
   .photo-list {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
     gap: var(--space-sm);
   }
 }

@@ -1,6 +1,6 @@
 .error-message {
   margin: 0;
-  padding: 10px 14px;
+  padding: 0.625rem 0.875rem;
   font-size: 0.95rem;
   color: var(--color-danger);
   background-color: var(--color-danger-soft);

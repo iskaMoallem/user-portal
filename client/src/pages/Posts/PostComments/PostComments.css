@@ -14,5 +14,5 @@
 
 /* The new-comment box: a slim box of about two lines */
 .post-comments textarea.form-field-input {
-  min-height: 64px;
+  min-height: 4rem;
 }

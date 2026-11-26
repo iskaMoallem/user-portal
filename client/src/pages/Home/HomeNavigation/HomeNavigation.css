@@ -2,11 +2,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .home-nav-button {
-  padding: 8px 16px;
+  padding: 0.5rem 1rem;
   font-size: 0.95rem;
   font-weight: 400;
   color: var(--color-text);

@@ -18,10 +18,10 @@
 
 .post-list-item-row {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 3rem 1fr auto;
   gap: var(--space-md);
   align-items: center;
-  padding: 12px var(--space-sm);
+  padding: 0.75rem var(--space-sm);
   border-radius: var(--radius-input);
   transition: background-color var(--transition-fast);
 }
@@ -46,7 +46,7 @@
 
 @media (max-width: 480px) {
   .post-list-item-row {
-    grid-template-columns: 32px 1fr auto;
+    grid-template-columns: 2rem 1fr auto;
     gap: var(--space-sm);
   }
 }

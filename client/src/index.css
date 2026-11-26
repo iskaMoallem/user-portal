@@ -52,16 +52,16 @@
   --line-height: 1.6;
 
   /* ----- Spacing (air!) ----- */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-xxl: 48px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
 
   /* ----- Shape ----- */
-  --radius-card: 16px;
-  --radius-input: 12px;
+  --radius-card: 1rem;
+  --radius-input: 0.75rem;
   --radius-pill: 999px;
 
   /* ----- Motion ----- */
@@ -75,6 +75,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  font-size: 125%;
 }
 
 body {
@@ -114,7 +118,7 @@ a:hover {
 
 /* The default button is the main action: a fully rounded teal pill */
 button {
-  padding: 12px var(--space-lg);
+  padding: 0.75rem var(--space-lg);
   font-family: inherit;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
@@ -140,7 +144,7 @@ button:disabled {
 
 /* A smaller button, for actions inside a row */
 .button-small {
-  padding: 6px 14px;
+  padding: 0.375rem 0.875rem;
   font-size: var(--font-size-sm);
 }
 
