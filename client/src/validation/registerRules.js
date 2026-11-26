@@ -8,8 +8,25 @@ const MAX_EMAIL_LENGTH = 100;
 const MAX_PHONE_LENGTH = 20;
 const MAX_OPTIONAL_DETAIL_LENGTH = 50;
 
+const USERNAME_ALLOWED_PATTERN = /^[A-Za-z0-9א-ת][A-Za-z0-9א-ת._-]*$/;
+const USERNAME_INVALID_CHARACTERS_MESSAGE =
+  'שם המשתמש יכול להכיל רק אותיות, ספרות, נקודה, מקף וקו תחתון, וחייב להתחיל באות או בספרה';
+
+const findUsernameTextError = buildTextErrorFinder('שם משתמש', MAX_USERNAME_LENGTH);
+
+function findUsernameError(username) {
+  const textError = findUsernameTextError(username);
+  if (textError) {
+    return textError;
+  }
+  if (!USERNAME_ALLOWED_PATTERN.test(username)) {
+    return USERNAME_INVALID_CHARACTERS_MESSAGE;
+  }
+  return '';
+}
+
 const REGISTER_FIELD_ERROR_FINDERS = {
-  username: buildTextErrorFinder('שם משתמש', MAX_USERNAME_LENGTH),
+  username: findUsernameError,
 };
 
 const REGISTER_DETAILS_FIELD_ERROR_FINDERS = {
