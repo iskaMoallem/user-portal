@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react';
 import {
   fetchAllItems,
   fetchItemsByField,
+  fetchItemsPage,
   createItem,
   updateItemFields,
   deleteItem,
 } from '../api/resourceApi';
 import { pickFields, pickChangedFields } from '../utils/pickFields';
+import splitFetchedPage from '../utils/splitFetchedPage';
+import getNextPageStartId from '../utils/getNextPageStartId';
 
 const CHANGE_NOT_ALLOWED_MESSAGE = 'אין לך הרשאה לשנות את הפריט הזה';
 const NO_EDITABLE_FIELDS = [];
+const NO_LOADED_ITEMS = [];
 
 function allowEveryItem() {
   return true;
@@ -43,6 +47,10 @@ function removeItemById(items, itemId) {
   return items.filter((item) => item.id !== itemId);
 }
 
+function appendItems(items, newItems) {
+  return [...items, ...newItems];
+}
+
 function useItemsCollection(
   resourceName,
   {
@@ -51,6 +59,7 @@ function useItemsCollection(
     editableFields = NO_EDITABLE_FIELDS,
     canChangeItem = allowEveryItem,
     shouldLoad = true,
+    pageSize,
   } = {},
 ) {
   const [items, setItems] = useState([]);
@@ -58,14 +67,38 @@ function useItemsCollection(
   const [errorMessage, setErrorMessage] = useState('');
   const [hasLoadingFailed, setHasLoadingFailed] = useState(false);
   const [lockedItemIds, setLockedItemIds] = useState([]);
+  const [hasMoreItems, setHasMoreItems] = useState(false);
+  const [isLoadingNextPage, setIsLoadingNextPage] = useState(false);
+
+  const isPaged = pageSize !== undefined;
+
+  async function fetchPageFrom(startFromId) {
+    const fetchedItems = await fetchItemsPage(
+      resourceName,
+      filterField,
+      filterValue,
+      startFromId,
+      pageSize + 1,
+    );
+    return splitFetchedPage(fetchedItems, pageSize);
+  }
+
+  async function fetchFirstItems() {
+    if (isPaged) {
+      return fetchPageFrom(getNextPageStartId(NO_LOADED_ITEMS));
+    }
+    const allItems = await fetchCollectionItems(resourceName, filterField, filterValue);
+    return { pageItems: allItems, hasMoreItems: false };
+  }
 
   async function loadItems() {
     setIsLoading(true);
     setHasLoadingFailed(false);
     setErrorMessage('');
     try {
-      const loadedItems = await fetchCollectionItems(resourceName, filterField, filterValue);
-      setItems(loadedItems);
+      const firstItems = await fetchFirstItems();
+      setItems(firstItems.pageItems);
+      setHasMoreItems(firstItems.hasMoreItems);
     } catch (error) {
       setErrorMessage(error.message);
       setHasLoadingFailed(true);
@@ -79,6 +112,7 @@ function useItemsCollection(
     setIsLoading(true);
     setErrorMessage('');
     setHasLoadingFailed(false);
+    setHasMoreItems(false);
   }
 
   useEffect(() => {
@@ -87,7 +121,7 @@ function useItemsCollection(
     } else {
       clearItems();
     }
-  }, [resourceName, filterField, filterValue, shouldLoad]);
+  }, [resourceName, filterField, filterValue, shouldLoad, pageSize]);
 
   function lockItem(itemId) {
     setLockedItemIds((previousIds) => [...previousIds, itemId]);
@@ -134,10 +168,31 @@ function useItemsCollection(
     return runLockedItemRequest(itemId, sendRequest);
   }
 
+  async function loadNextPage() {
+    const startFromId = getNextPageStartId(items);
+    setIsLoadingNextPage(true);
+    try {
+      return await runRequest(async () => {
+        const nextPage = await fetchPageFrom(startFromId);
+        setItems((previousItems) => appendItems(previousItems, nextPage.pageItems));
+        setHasMoreItems(nextPage.hasMoreItems);
+      });
+    } finally {
+      setIsLoadingNextPage(false);
+    }
+  }
+
+  function addCreatedItem(createdItem) {
+    if (hasMoreItems) {
+      return;
+    }
+    setItems((previousItems) => appendItems(previousItems, [createdItem]));
+  }
+
   function addItem(newItem) {
     return runRequest(async () => {
       const createdItem = await createItem(resourceName, newItem);
-      setItems((previousItems) => [...previousItems, createdItem]);
+      addCreatedItem(createdItem);
     });
   }
 
@@ -169,6 +224,9 @@ function useItemsCollection(
     hasLoadingFailed,
     errorMessage,
     reloadItems: loadItems,
+    hasMoreItems,
+    isLoadingNextPage,
+    loadNextPage,
     isItemLocked,
     addItem,
     updateItem,

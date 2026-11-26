@@ -1,0 +1,21 @@
+.add-photo-form {
+  margin-bottom: var(--space-md);
+}
+
+.add-photo-form form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.add-photo-form .error-message {
+  grid-column: 1 / -1;
+  order: 1;
+}
+
+.add-photo-form-message {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+}

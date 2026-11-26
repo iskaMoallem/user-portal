@@ -11,6 +11,8 @@ import {
   INFO_SECTION,
   TODOS_SECTION,
   POSTS_ROUTE_PATHS,
+  ALBUMS_SECTION,
+  ALBUM_PHOTOS_ROUTE_PATH,
 } from './appPaths';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
@@ -19,6 +21,7 @@ import Home from '../pages/Home/Home';
 import Info from '../pages/Info/Info';
 import Todos from '../pages/Todos/Todos';
 import Posts from '../pages/Posts/Posts';
+import Albums from '../pages/Albums/Albums';
 import NotFound from '../pages/NotFound/NotFound';
 
 const postsRoutes = POSTS_ROUTE_PATHS.map((postsRoutePath) => ({
@@ -48,6 +51,8 @@ const appRoutes = [
           { path: INFO_SECTION, element: <Info /> },
           { path: TODOS_SECTION, element: <Todos /> },
           ...postsRoutes,
+          { path: ALBUMS_SECTION, element: <Albums /> },
+          { path: ALBUM_PHOTOS_ROUTE_PATH, element: <Albums /> },
         ],
       },
     ],

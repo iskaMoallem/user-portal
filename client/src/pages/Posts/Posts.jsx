@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import LoadingMessage from '../../components/LoadingMessage/LoadingMessage';
+import LoadingOrRetry from '../../components/LoadingOrRetry/LoadingOrRetry';
 import PageSection from '../../components/PageSection/PageSection';
-import RetryButton from '../../components/RetryButton/RetryButton';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import Toolbar from '../../components/Toolbar/Toolbar';
 import useCurrentUser from '../../hooks/useCurrentUser';
@@ -11,6 +10,7 @@ import usePostsRoute from '../../hooks/usePostsRoute';
 import useSearchAndSort from '../../hooks/useSearchAndSort';
 import getItemsOwnedByUser from '../../utils/getItemsOwnedByUser';
 import isItemOwnedByUser from '../../utils/isItemOwnedByUser';
+import findItemByRouteId from '../../utils/findItemByRouteId';
 import { buildPostsListPath, buildPostPath, buildPostCommentsPath } from '../../routes/appPaths';
 import PostsScopeLinks from './PostsScopeLinks/PostsScopeLinks';
 import PostList from './PostList/PostList';
@@ -35,10 +35,6 @@ const POSTS_LIST_SETTINGS = {
 
 function selectScopePosts(posts, isAllPosts, currentUser) {
   return isAllPosts ? posts : getItemsOwnedByUser(posts, currentUser);
-}
-
-function findPostByRouteId(posts, routePostId) {
-  return posts.find((post) => String(post.id) === routePostId);
 }
 
 function buildPostSelectionPath(username, isAllPosts, clickedPostId, selectedPostId) {
@@ -89,7 +85,7 @@ function Posts() {
 
   const emptyListMessage = scopePosts.length === 0 ? NO_POSTS_MESSAGE : NO_MATCHING_POSTS_MESSAGE;
   const isListReady = !isLoading && !hasLoadingFailed;
-  const selectedPost = findPostByRouteId(scopePosts, selectedPostId);
+  const selectedPost = findItemByRouteId(scopePosts, selectedPostId);
   const isSelectedPostMissing = isListReady && selectedPostId !== undefined && !selectedPost;
   const postNotFoundMessage = isSelectedPostMissing ? POST_NOT_FOUND_MESSAGE : '';
 
@@ -159,12 +155,6 @@ function Posts() {
   }
 
   function buildPostsContent() {
-    if (isLoading) {
-      return <LoadingMessage />;
-    }
-    if (hasLoadingFailed) {
-      return <RetryButton onRetry={reloadItems} />;
-    }
     return (
       <>
         <AddPostForm onAddPost={addPost} />
@@ -185,7 +175,9 @@ function Posts() {
       <PostsScopeLinks isAllPosts={isAllPosts} />
       <ErrorMessage message={errorMessage} />
       <ErrorMessage message={postNotFoundMessage} />
-      {buildPostsContent()}
+      <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed} onRetry={reloadItems}>
+        {buildPostsContent()}
+      </LoadingOrRetry>
     </PageSection>
   );
 }

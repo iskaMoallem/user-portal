@@ -21,6 +21,10 @@ const POST_ID_ROUTE_SEGMENT = `:${POST_ID_PARAM}`;
 const MY_POSTS_SCOPE_PATH = POSTS_SECTION;
 const ALL_POSTS_SCOPE_PATH = `${POSTS_SECTION}/${ALL_POSTS_SEGMENT}`;
 
+const PHOTOS_SEGMENT = 'photos';
+const ALBUM_ID_PARAM = 'albumId';
+const ALBUM_ID_ROUTE_SEGMENT = `:${ALBUM_ID_PARAM}`;
+
 const RESERVED_USERNAMES = [LOGIN_SEGMENT, REGISTER_SEGMENT];
 
 function buildUserSectionPath(username, section) {
@@ -66,6 +70,20 @@ function buildPostCommentsPath(username, isAllPosts, postId) {
   return appendComments(buildPostPath(username, isAllPosts, postId));
 }
 
+function buildAlbumPhotosSection(albumId) {
+  return `${ALBUMS_SECTION}/${albumId}/${PHOTOS_SEGMENT}`;
+}
+
+const ALBUM_PHOTOS_ROUTE_PATH = buildAlbumPhotosSection(ALBUM_ID_ROUTE_SEGMENT);
+
+function buildAlbumsListPath(username) {
+  return buildUserSectionPath(username, ALBUMS_SECTION);
+}
+
+function buildAlbumPhotosPath(username, albumId) {
+  return buildUserSectionPath(username, buildAlbumPhotosSection(albumId));
+}
+
 export {
   ROOT_PATH,
   LOGIN_PATH,
@@ -78,14 +96,17 @@ export {
   POSTS_SECTION,
   ALBUMS_SECTION,
   POST_ID_PARAM,
+  ALBUM_ID_PARAM,
+  ALBUM_PHOTOS_ROUTE_PATH,
   MY_POSTS_SCOPE_PATH,
   ALL_POSTS_SCOPE_PATH,
   POSTS_ROUTE_PATHS,
   RESERVED_USERNAMES,
-  buildUserSectionPath,
   buildHomePath,
   buildPostCommentsRoutePath,
   buildPostsListPath,
   buildPostPath,
   buildPostCommentsPath,
+  buildAlbumsListPath,
+  buildAlbumPhotosPath,
 };

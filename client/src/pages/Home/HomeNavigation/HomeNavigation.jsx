@@ -13,11 +13,11 @@ import './HomeNavigation.css';
 const LOGOUT_TEXT = 'התנתקות';
 
 const HOME_NAVIGATION_ITEMS = [
-  { label: 'דף הבית', path: HOME_SECTION, isAvailable: true },
-  { label: 'פרטים', path: INFO_SECTION, isAvailable: true },
-  { label: 'משימות', path: TODOS_SECTION, isAvailable: true },
-  { label: 'פוסטים', path: POSTS_SECTION, isAvailable: true },
-  { label: 'אלבומים', path: ALBUMS_SECTION, isAvailable: false },
+  { label: 'דף הבית', path: HOME_SECTION },
+  { label: 'פרטים', path: INFO_SECTION },
+  { label: 'משימות', path: TODOS_SECTION },
+  { label: 'פוסטים', path: POSTS_SECTION },
+  { label: 'אלבומים', path: ALBUMS_SECTION },
 ];
 
 function buildSectionLinkClassName({ isActive }) {
@@ -25,13 +25,6 @@ function buildSectionLinkClassName({ isActive }) {
 }
 
 function buildSectionButton(section) {
-  if (!section.isAvailable) {
-    return (
-      <button key={section.path} className="home-nav-button" disabled>
-        {section.label}
-      </button>
-    );
-  }
   return (
     <NavLink key={section.path} to={section.path} className={buildSectionLinkClassName}>
       {section.label}

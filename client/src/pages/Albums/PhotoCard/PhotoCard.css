@@ -1,0 +1,24 @@
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.photo-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-input);
+}
+
+.photo-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.photo-card .form-field-input {
+  padding: 6px 10px;
+}

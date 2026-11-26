@@ -27,11 +27,6 @@
   background-color: var(--color-primary-soft);
 }
 
-.home-nav-button:disabled {
-  color: var(--color-text-muted);
-  opacity: 0.5;
-}
-
 .home-nav-button-active,
 .home-nav-button-active:hover:not(:disabled) {
   font-weight: 500;

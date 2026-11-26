@@ -1,6 +1,5 @@
 import ErrorMessage from '../../../components/ErrorMessage/ErrorMessage';
-import LoadingMessage from '../../../components/LoadingMessage/LoadingMessage';
-import RetryButton from '../../../components/RetryButton/RetryButton';
+import LoadingOrRetry from '../../../components/LoadingOrRetry/LoadingOrRetry';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import useItemsCollection from '../../../hooks/useItemsCollection';
 import isItemOwnedByUser from '../../../utils/isItemOwnedByUser';
@@ -51,12 +50,6 @@ function PostComments({ postId, isCommentsOpen, onOpenComments }) {
   }
 
   function buildCommentsContent() {
-    if (isLoading) {
-      return <LoadingMessage />;
-    }
-    if (hasLoadingFailed) {
-      return <RetryButton onRetry={reloadItems} />;
-    }
     return (
       <CommentList
         comments={comments}
@@ -76,7 +69,9 @@ function PostComments({ postId, isCommentsOpen, onOpenComments }) {
     return (
       <>
         <h4 className="post-comments-title">{COMMENTS_TITLE}</h4>
-        {buildCommentsContent()}
+        <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed} onRetry={reloadItems}>
+          {buildCommentsContent()}
+        </LoadingOrRetry>
       </>
     );
   }

@@ -1,5 +1,8 @@
 import apiRequest from './apiRequest';
 
+const PAGE_SORT_FIELD = 'id';
+const PAGE_SORT_ORDER = 'asc';
+
 function buildResourcePath(resourceName) {
   return `/${resourceName}`;
 }
@@ -8,8 +11,19 @@ function buildItemPath(resourceName, itemId) {
   return `${buildResourcePath(resourceName)}/${itemId}`;
 }
 
-function buildFieldFilterQuery(fieldName, fieldValue) {
-  return new URLSearchParams({ [fieldName]: fieldValue }).toString();
+function buildQueryPath(resourceName, queryParams) {
+  const queryString = new URLSearchParams(queryParams).toString();
+  return `${buildResourcePath(resourceName)}?${queryString}`;
+}
+
+function buildPageQueryParams(fieldName, fieldValue, startFromId, itemsCount) {
+  return {
+    [fieldName]: fieldValue,
+    id_gte: startFromId,
+    _sort: PAGE_SORT_FIELD,
+    _order: PAGE_SORT_ORDER,
+    _limit: itemsCount,
+  };
 }
 
 function fetchAllItems(resourceName) {
@@ -17,8 +31,12 @@ function fetchAllItems(resourceName) {
 }
 
 function fetchItemsByField(resourceName, fieldName, fieldValue) {
-  const filterQuery = buildFieldFilterQuery(fieldName, fieldValue);
-  return apiRequest('GET', `${buildResourcePath(resourceName)}?${filterQuery}`);
+  return apiRequest('GET', buildQueryPath(resourceName, { [fieldName]: fieldValue }));
+}
+
+function fetchItemsPage(resourceName, fieldName, fieldValue, startFromId, itemsCount) {
+  const pageQueryParams = buildPageQueryParams(fieldName, fieldValue, startFromId, itemsCount);
+  return apiRequest('GET', buildQueryPath(resourceName, pageQueryParams));
 }
 
 function createItem(resourceName, newItem) {
@@ -36,6 +54,7 @@ function deleteItem(resourceName, itemId) {
 export {
   fetchAllItems,
   fetchItemsByField,
+  fetchItemsPage,
   createItem,
   updateItemFields,
   deleteItem,

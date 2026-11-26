@@ -3,7 +3,7 @@ import FormField from '../FormField/FormField';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
 import useForm from '../../hooks/useForm';
 
-const DEFAULT_CANCEL_TEXT = 'בטל';
+const CANCEL_TEXT = 'בטל';
 const CANCEL_BUTTON_CLASS = 'button-outline';
 const NO_FIELD_ERROR_FINDERS = {};
 
@@ -49,7 +49,6 @@ function Form({
   initialValues = buildEmptyFormValues(fields),
   fieldErrorFinders = NO_FIELD_ERROR_FINDERS,
   onCancel,
-  cancelText = DEFAULT_CANCEL_TEXT,
   isLocked = false,
   buttonClassName,
 }) {
@@ -93,7 +92,7 @@ function Form({
         onClick={onCancel}
         disabled={areButtonsDisabled}
       >
-        {cancelText}
+        {CANCEL_TEXT}
       </button>
     );
   }

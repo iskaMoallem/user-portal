@@ -1,4 +1,3 @@
-// The text arrives here already trimmed: Form removes edge spaces before validating.
 function buildTextErrorFinder(fieldLabel, maxLength) {
   const emptyTextMessage = `השדה ${fieldLabel} לא יכול להיות ריק`;
   const textTooLongMessage = `השדה ${fieldLabel} יכול להכיל עד ${maxLength} תווים`;

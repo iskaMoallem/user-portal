@@ -1,7 +1,6 @@
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import LoadingMessage from '../../components/LoadingMessage/LoadingMessage';
+import LoadingOrRetry from '../../components/LoadingOrRetry/LoadingOrRetry';
 import PageSection from '../../components/PageSection/PageSection';
-import RetryButton from '../../components/RetryButton/RetryButton';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import SortSelect from '../../components/SortSelect/SortSelect';
 import Toolbar from '../../components/Toolbar/Toolbar';
@@ -45,12 +44,6 @@ function Todos() {
   const emptyListMessage = todos.length === 0 ? NO_TODOS_MESSAGE : NO_MATCHING_TODOS_MESSAGE;
 
   function buildTodosContent() {
-    if (isLoading) {
-      return <LoadingMessage />;
-    }
-    if (hasLoadingFailed) {
-      return <RetryButton onRetry={reloadItems} />;
-    }
     return (
       <>
         <AddTodoForm onAddTodo={addItem} />
@@ -82,7 +75,9 @@ function Todos() {
   return (
     <PageSection title={TODOS_TITLE}>
       <ErrorMessage message={errorMessage} />
-      {buildTodosContent()}
+      <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed} onRetry={reloadItems}>
+        {buildTodosContent()}
+      </LoadingOrRetry>
     </PageSection>
   );
 }
