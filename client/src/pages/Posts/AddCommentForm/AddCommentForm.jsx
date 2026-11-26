@@ -1,9 +1,9 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import { COMMENT_FIELD_ERROR_FINDERS } from '../../../validation/commentRules';
 import { ADD_COMMENT_FIELDS } from '../commentsConfig';
+import { SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
 
 const ADD_COMMENT_BUTTON_TEXT = 'הוספת תגובה';
-const SMALL_BUTTON_CLASS = 'button-small';
 
 function AddCommentForm({ onAddComment }) {
   return (

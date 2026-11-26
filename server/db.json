@@ -2223,6 +2223,18 @@
       "title": "גיגכלךעיחגכך",
       "body": "חיחןךןעעיחל\nלעחגע,חש,לעכמכלעךח",
       "id": 102
+    },
+    {
+      "userId": 11,
+      "title": "AZSXDFGHYJU",
+      "body": "HNGFD",
+      "id": 103
+    },
+    {
+      "userId": 11,
+      "title": "SDXFCGVHBJ",
+      "body": "HJKB",
+      "id": 104
     }
   ],
   "comments": [
@@ -6273,6 +6285,30 @@
       "email": "1@1",
       "body": "יי",
       "id": 506
+    },
+    {
+      "postId": 102,
+      "userId": 11,
+      "name": "yael",
+      "email": "1@1",
+      "body": "XDCFGVBHJMKL",
+      "id": 507
+    },
+    {
+      "postId": 102,
+      "userId": 11,
+      "name": "yael",
+      "email": "1@1",
+      "body": "FTYGUIJ",
+      "id": 508
+    },
+    {
+      "postId": 104,
+      "userId": 11,
+      "name": "yael",
+      "email": "1@1",
+      "body": "SEDRFTGYHJK",
+      "id": 509
     }
   ],
   "albums": [

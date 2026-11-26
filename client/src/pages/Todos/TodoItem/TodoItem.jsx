@@ -2,11 +2,9 @@ import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/Confirm
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/todoRules';
+import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
 import './TodoItem.css';
 
-const EDIT_TEXT = 'עריכה';
-const SAVE_TEXT = 'שמור';
-const SMALL_BUTTON_CLASS = 'button-small';
 const EDIT_TODO_FIELDS = [{ name: 'title', isRequired: false, autoFocus: true }];
 
 function buildTitleClassName(isCompleted) {

@@ -7,9 +7,13 @@ import {
   updateItemFields,
   deleteItem,
 } from '../api/resourceApi';
-import { pickFields, pickChangedFields } from '../utils/pickFields';
-import splitFetchedPage from '../utils/splitFetchedPage';
-import getNextPageStartId from '../utils/getNextPageStartId';
+import {
+  pickFields,
+  pickChangedFields,
+  splitFetchedPage,
+  getNextPageStartId,
+} from '../utils/serverItems';
+import { findItemById } from '../utils/findItems';
 
 const CHANGE_NOT_ALLOWED_MESSAGE = 'אין לך הרשאה לשנות את הפריט הזה';
 const NO_EDITABLE_FIELDS = [];
@@ -24,10 +28,6 @@ function fetchCollectionItems(resourceName, filterField, filterValue) {
     return fetchAllItems(resourceName);
   }
   return fetchItemsByField(resourceName, filterField, filterValue);
-}
-
-function findItemById(items, itemId) {
-  return items.find((item) => item.id === itemId);
 }
 
 function hasNoFields(fields) {

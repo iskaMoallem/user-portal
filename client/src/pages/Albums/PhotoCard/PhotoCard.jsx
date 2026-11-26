@@ -3,11 +3,8 @@ import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
 import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/photoRules';
 import { EDIT_PHOTO_FIELDS } from '../photosConfig';
+import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
 import './PhotoCard.css';
-
-const EDIT_TEXT = 'עריכה';
-const SAVE_TEXT = 'שמור';
-const SMALL_BUTTON_CLASS = 'button-small';
 
 function buildPhotoAltText(photoId) {
   return `תמונה מספר ${photoId}`;

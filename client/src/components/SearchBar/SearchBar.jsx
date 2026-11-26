@@ -1,6 +1,6 @@
 import FormField from '../FormField/FormField';
 import SelectField from '../SelectField/SelectField';
-import toSelectOptions from '../../utils/toSelectOptions';
+import { toSelectOptions } from '../../utils/searchAndSort';
 
 const SEARCH_FIELD_LABEL = 'חיפוש לפי';
 const SEARCH_VALUE_LABEL = 'ערך לחיפוש';

@@ -3,11 +3,8 @@ import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
 import { COMMENT_FIELD_ERROR_FINDERS } from '../../../validation/commentRules';
 import { EDIT_COMMENT_FIELDS } from '../commentsConfig';
+import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
 import './CommentItem.css';
-
-const EDIT_TEXT = 'עריכה';
-const SAVE_TEXT = 'שמור';
-const SMALL_BUTTON_CLASS = 'button-small';
 
 function CommentItem({ comment, isOwner, isLocked, onUpdateComment, onDeleteComment }) {
   function saveBody({ body }) {

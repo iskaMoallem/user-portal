@@ -8,9 +8,7 @@ import useCurrentUser from '../../hooks/useCurrentUser';
 import useItemsCollection from '../../hooks/useItemsCollection';
 import usePostsRoute from '../../hooks/usePostsRoute';
 import useSearchAndSort from '../../hooks/useSearchAndSort';
-import getItemsOwnedByUser from '../../utils/getItemsOwnedByUser';
-import isItemOwnedByUser from '../../utils/isItemOwnedByUser';
-import findItemByRouteId from '../../utils/findItemByRouteId';
+import { findItemById, isItemOwnedByUser, getItemsOwnedByUser } from '../../utils/findItems';
 import { buildPostsListPath, buildPostPath, buildPostCommentsPath } from '../../routes/appPaths';
 import PostsScopeLinks from './PostsScopeLinks/PostsScopeLinks';
 import PostList from './PostList/PostList';
@@ -85,7 +83,7 @@ function Posts() {
 
   const emptyListMessage = scopePosts.length === 0 ? NO_POSTS_MESSAGE : NO_MATCHING_POSTS_MESSAGE;
   const isListReady = !isLoading && !hasLoadingFailed;
-  const selectedPost = findItemByRouteId(scopePosts, selectedPostId);
+  const selectedPost = findItemById(scopePosts, selectedPostId);
   const isSelectedPostMissing = isListReady && selectedPostId !== undefined && !selectedPost;
   const postNotFoundMessage = isSelectedPostMissing ? POST_NOT_FOUND_MESSAGE : '';
 

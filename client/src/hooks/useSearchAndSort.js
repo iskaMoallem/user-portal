@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import filterItems from '../utils/filterItems';
-import sortItems from '../utils/sortItems';
+import { filterItems, sortItems } from '../utils/searchAndSort';
 
 function findOptionByField(options, field) {
   return options.find((option) => option.field === field);

@@ -5,7 +5,7 @@ import PageSection from '../../components/PageSection/PageSection';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import useUserResource from '../../hooks/useUserResource';
 import useAlbumsRoute from '../../hooks/useAlbumsRoute';
-import findItemByRouteId from '../../utils/findItemByRouteId';
+import { findItemById } from '../../utils/findItems';
 import { buildAlbumsListPath } from '../../routes/appPaths';
 import AlbumListPage from './AlbumListPage/AlbumListPage';
 import AlbumPhotosPage from './AlbumPhotosPage/AlbumPhotosPage';
@@ -30,7 +30,7 @@ function Albums() {
     removeItem,
   } = useUserResource(ALBUMS_RESOURCE);
 
-  const selectedAlbum = findItemByRouteId(albums, selectedAlbumId);
+  const selectedAlbum = findItemById(albums, selectedAlbumId);
 
   async function deleteSelectedAlbum() {
     const isDeleted = await removeItem(selectedAlbum.id);
