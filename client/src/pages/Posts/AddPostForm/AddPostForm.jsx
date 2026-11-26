@@ -1,5 +1,5 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import useInlineEdit from '../../../hooks/useInlineEdit';
+import useOpenableForm from '../../../hooks/useOpenableForm';
 import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_POST_FIELDS } from '../postsConfig';
 import './AddPostForm.css';
@@ -9,12 +9,7 @@ const FORM_TITLE = 'פוסט חדש';
 const PUBLISH_BUTTON_TEXT = 'פרסום';
 
 function AddPostForm({ onAddPost }) {
-  const {
-    isEditing: isFormOpen,
-    startEditing: openForm,
-    cancelEditing: closeForm,
-    saveChanges: submitNewPost,
-  } = useInlineEdit(onAddPost);
+  const { isFormOpen, openForm, closeForm, submitAndCloseForm } = useOpenableForm(onAddPost);
 
   if (!isFormOpen) {
     return (
@@ -31,7 +26,7 @@ function AddPostForm({ onAddPost }) {
         fields={ADD_POST_FIELDS}
         fieldErrorFinders={POST_FIELD_ERROR_FINDERS}
         submitText={PUBLISH_BUTTON_TEXT}
-        onSubmit={submitNewPost}
+        onSubmit={submitAndCloseForm}
         onCancel={closeForm}
         isStacked
       />

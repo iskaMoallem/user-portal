@@ -1,6 +1,6 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import useInlineEdit from '../../../hooks/useInlineEdit';
+import useOpenableForm from '../../../hooks/useOpenableForm';
 import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { EDIT_PHOTO_FIELDS } from '../photosConfig';
 import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
@@ -19,19 +19,19 @@ function PhotoCard({ photo, isLocked, onUpdatePhoto, onDeletePhoto }) {
     return onDeletePhoto(photo.id);
   }
 
-  const { isEditing, startEditing, cancelEditing, saveChanges } = useInlineEdit(saveUrl);
+  const { isFormOpen, openForm, closeForm, submitAndCloseForm } = useOpenableForm(saveUrl);
   const editInitialValues = { url: photo.url };
 
   function buildActionsArea() {
-    if (isEditing) {
+    if (isFormOpen) {
       return (
         <ItemForm
           fields={EDIT_PHOTO_FIELDS}
           fieldErrorFinders={PHOTO_FIELD_ERROR_FINDERS}
           initialValues={editInitialValues}
           submitText={SAVE_TEXT}
-          onSubmit={saveChanges}
-          onCancel={cancelEditing}
+          onSubmit={submitAndCloseForm}
+          onCancel={closeForm}
           isLocked={isLocked}
           isStacked
           buttonClassName={SMALL_BUTTON_CLASS}
@@ -42,7 +42,7 @@ function PhotoCard({ photo, isLocked, onUpdatePhoto, onDeletePhoto }) {
       <div className="photo-card-actions">
         <button
           className="button-small button-outline"
-          onClick={startEditing}
+          onClick={openForm}
           disabled={isLocked}
         >
           {EDIT_TEXT}

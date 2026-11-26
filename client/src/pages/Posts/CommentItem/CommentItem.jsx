@@ -1,6 +1,6 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import useInlineEdit from '../../../hooks/useInlineEdit';
+import useOpenableForm from '../../../hooks/useOpenableForm';
 import { COMMENT_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { EDIT_COMMENT_FIELDS } from '../commentsConfig';
 import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
@@ -11,7 +11,7 @@ function CommentItem({ comment, isOwner, isLocked, onUpdateComment, onDeleteComm
     return onUpdateComment(comment.id, { body });
   }
 
-  const { isEditing, startEditing, cancelEditing, saveChanges } = useInlineEdit(saveBody);
+  const { isFormOpen, openForm, closeForm, submitAndCloseForm } = useOpenableForm(saveBody);
   const editInitialValues = { body: comment.body };
 
   function deleteThisComment() {
@@ -19,7 +19,7 @@ function CommentItem({ comment, isOwner, isLocked, onUpdateComment, onDeleteComm
   }
 
   function buildBodyArea() {
-    if (isEditing) {
+    if (isFormOpen) {
       return (
         <div className="comment-item-editor">
           <ItemForm
@@ -27,8 +27,8 @@ function CommentItem({ comment, isOwner, isLocked, onUpdateComment, onDeleteComm
             fieldErrorFinders={COMMENT_FIELD_ERROR_FINDERS}
             initialValues={editInitialValues}
             submitText={SAVE_TEXT}
-            onSubmit={saveChanges}
-            onCancel={cancelEditing}
+            onSubmit={submitAndCloseForm}
+            onCancel={closeForm}
             isLocked={isLocked}
             isStacked
             buttonClassName={SMALL_BUTTON_CLASS}
@@ -40,12 +40,12 @@ function CommentItem({ comment, isOwner, isLocked, onUpdateComment, onDeleteComm
   }
 
   function buildOwnerActions() {
-    if (!isOwner || isEditing) {
+    if (!isOwner || isFormOpen) {
       return null;
     }
     return (
       <div className="comment-item-actions">
-        <button className="button-small button-outline" onClick={startEditing} disabled={isLocked}>
+        <button className="button-small button-outline" onClick={openForm} disabled={isLocked}>
           {EDIT_TEXT}
         </button>
         <ConfirmDeleteButton onConfirmDelete={deleteThisComment} isLocked={isLocked} />

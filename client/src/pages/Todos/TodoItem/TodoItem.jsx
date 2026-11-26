@@ -1,6 +1,6 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import useInlineEdit from '../../../hooks/useInlineEdit';
+import useOpenableForm from '../../../hooks/useOpenableForm';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
 import './TodoItem.css';
@@ -16,7 +16,7 @@ function TodoItem({ todo, isLocked, onUpdateTodo, onDeleteTodo }) {
     return onUpdateTodo(todo.id, { title });
   }
 
-  const { isEditing, startEditing, cancelEditing, saveChanges } = useInlineEdit(saveTitle);
+  const { isFormOpen, openForm, closeForm, submitAndCloseForm } = useOpenableForm(saveTitle);
   const editInitialValues = { title: todo.title };
 
   function handleCompletedChange() {
@@ -28,7 +28,7 @@ function TodoItem({ todo, isLocked, onUpdateTodo, onDeleteTodo }) {
   }
 
   function buildTitleArea() {
-    if (isEditing) {
+    if (isFormOpen) {
       return (
         <div className="todo-title-editor">
           <ItemForm
@@ -36,8 +36,8 @@ function TodoItem({ todo, isLocked, onUpdateTodo, onDeleteTodo }) {
             fieldErrorFinders={TODO_FIELD_ERROR_FINDERS}
             initialValues={editInitialValues}
             submitText={SAVE_TEXT}
-            onSubmit={saveChanges}
-            onCancel={cancelEditing}
+            onSubmit={submitAndCloseForm}
+            onCancel={closeForm}
             isLocked={isLocked}
             buttonClassName={SMALL_BUTTON_CLASS}
           />
@@ -48,14 +48,14 @@ function TodoItem({ todo, isLocked, onUpdateTodo, onDeleteTodo }) {
   }
 
   function buildRowActions() {
-    if (isEditing) {
+    if (isFormOpen) {
       return null;
     }
     return (
       <span className="todo-item-actions">
         <button
           className="button-small button-outline todo-item-edit-button"
-          onClick={startEditing}
+          onClick={openForm}
           disabled={isLocked}
         >
           {EDIT_TEXT}

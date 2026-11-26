@@ -1,6 +1,6 @@
 import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
-import useInlineEdit from '../../../hooks/useInlineEdit';
+import useOpenableForm from '../../../hooks/useOpenableForm';
 import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import PostComments from '../PostComments/PostComments';
 import { EDIT_POST_FIELDS } from '../postsConfig';
@@ -20,20 +20,20 @@ function PostDetails({
   onUpdatePost,
   onDeletePost,
 }) {
-  const { isEditing, startEditing, cancelEditing, saveChanges } = useInlineEdit(onUpdatePost);
+  const { isFormOpen, openForm, closeForm, submitAndCloseForm } = useOpenableForm(onUpdatePost);
   const editInitialValues = { body: post.body };
   const commentsButtonText = isCommentsOpen ? HIDE_COMMENTS_TEXT : SHOW_COMMENTS_TEXT;
 
   function buildBodyArea() {
-    if (isEditing) {
+    if (isFormOpen) {
       return (
         <ItemForm
           fields={EDIT_POST_FIELDS}
           fieldErrorFinders={POST_FIELD_ERROR_FINDERS}
           initialValues={editInitialValues}
           submitText={SAVE_TEXT}
-          onSubmit={saveChanges}
-          onCancel={cancelEditing}
+          onSubmit={submitAndCloseForm}
+          onCancel={closeForm}
           isLocked={isLocked}
           isStacked
           buttonClassName={SMALL_BUTTON_CLASS}
@@ -44,12 +44,12 @@ function PostDetails({
   }
 
   function buildOwnerActions() {
-    if (!isOwner || isEditing) {
+    if (!isOwner || isFormOpen) {
       return null;
     }
     return (
       <>
-        <button className="button-small button-outline" onClick={startEditing} disabled={isLocked}>
+        <button className="button-small button-outline" onClick={openForm} disabled={isLocked}>
           {EDIT_TEXT}
         </button>
         <ConfirmDeleteButton onConfirmDelete={onDeletePost} isLocked={isLocked} />
