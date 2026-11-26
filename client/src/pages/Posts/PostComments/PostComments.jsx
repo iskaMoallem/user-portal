@@ -2,7 +2,7 @@ import ErrorMessage from '../../../components/ErrorMessage/ErrorMessage';
 import LoadingOrRetry from '../../../components/LoadingOrRetry/LoadingOrRetry';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import useItemsCollection from '../../../hooks/useItemsCollection';
-import { isItemOwnedByUser } from '../../../utils/findItems';
+import { isItemOwnedByUser } from '../../../utils/itemLookup';
 import CommentList from '../CommentList/CommentList';
 import AddCommentForm from '../AddCommentForm/AddCommentForm';
 import {

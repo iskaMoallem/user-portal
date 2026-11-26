@@ -13,7 +13,7 @@ import {
   splitFetchedPage,
   getNextPageStartId,
 } from '../utils/serverItems';
-import { findItemById } from '../utils/findItems';
+import { findItemById } from '../utils/itemLookup';
 
 const CHANGE_NOT_ALLOWED_MESSAGE = 'אין לך הרשאה לשנות את הפריט הזה';
 const NO_EDITABLE_FIELDS = [];

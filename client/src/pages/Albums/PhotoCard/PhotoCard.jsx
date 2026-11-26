@@ -3,7 +3,7 @@ import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
 import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/photoRules';
 import { EDIT_PHOTO_FIELDS } from '../photosConfig';
-import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
+import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
 import './PhotoCard.css';
 
 function buildPhotoAltText(photoId) {

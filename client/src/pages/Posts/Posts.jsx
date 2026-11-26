@@ -8,7 +8,7 @@ import useCurrentUser from '../../hooks/useCurrentUser';
 import useItemsCollection from '../../hooks/useItemsCollection';
 import usePostsRoute from '../../hooks/usePostsRoute';
 import useSearchAndSort from '../../hooks/useSearchAndSort';
-import { findItemById, isItemOwnedByUser, getItemsOwnedByUser } from '../../utils/findItems';
+import { findItemById, isItemOwnedByUser, getItemsOwnedByUser } from '../../utils/itemLookup';
 import { buildPostsListPath, buildPostPath, buildPostCommentsPath } from '../../routes/appPaths';
 import PostsScopeLinks from './PostsScopeLinks/PostsScopeLinks';
 import PostList from './PostList/PostList';
@@ -17,7 +17,6 @@ import AddPostForm from './AddPostForm/AddPostForm';
 import {
   POSTS_RESOURCE,
   POST_SEARCH_CRITERIA,
-  POST_SORT_OPTIONS,
   POST_EDITABLE_FIELDS,
   buildNewPost,
 } from './postsConfig';
@@ -26,10 +25,7 @@ const POSTS_TITLE = 'פוסטים';
 const NO_POSTS_MESSAGE = 'אין פוסטים להצגה';
 const NO_MATCHING_POSTS_MESSAGE = 'לא נמצאו פוסטים מתאימים';
 const POST_NOT_FOUND_MESSAGE = 'הפוסט לא נמצא';
-const POSTS_LIST_SETTINGS = {
-  searchCriteria: POST_SEARCH_CRITERIA,
-  sortOptions: POST_SORT_OPTIONS,
-};
+const POSTS_LIST_SETTINGS = { searchCriteria: POST_SEARCH_CRITERIA };
 
 function selectScopePosts(posts, isAllPosts, currentUser) {
   return isAllPosts ? posts : getItemsOwnedByUser(posts, currentUser);
@@ -171,8 +167,7 @@ function Posts() {
     <PageSection title={POSTS_TITLE}>
       {buildSearchToolbar()}
       <PostsScopeLinks isAllPosts={isAllPosts} />
-      <ErrorMessage message={errorMessage} />
-      <ErrorMessage message={postNotFoundMessage} />
+      <ErrorMessage message={errorMessage || postNotFoundMessage} />
       <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed} onRetry={reloadItems}>
         {buildPostsContent()}
       </LoadingOrRetry>

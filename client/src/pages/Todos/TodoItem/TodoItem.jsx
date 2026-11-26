@@ -2,7 +2,7 @@ import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/Confirm
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useInlineEdit from '../../../hooks/useInlineEdit';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/todoRules';
-import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../components/buttonTexts';
+import { EDIT_TEXT, SAVE_TEXT, SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';
 import './TodoItem.css';
 
 const EDIT_TODO_FIELDS = [{ name: 'title', isRequired: false, autoFocus: true }];

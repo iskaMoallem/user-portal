@@ -5,7 +5,7 @@ import PageSection from '../../components/PageSection/PageSection';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import useUserResource from '../../hooks/useUserResource';
 import useAlbumsRoute from '../../hooks/useAlbumsRoute';
-import { findItemById } from '../../utils/findItems';
+import { findItemById } from '../../utils/itemLookup';
 import { buildAlbumsListPath } from '../../routes/appPaths';
 import AlbumListPage from './AlbumListPage/AlbumListPage';
 import AlbumPhotosPage from './AlbumPhotosPage/AlbumPhotosPage';

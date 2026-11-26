@@ -3,14 +3,11 @@ import Toolbar from '../../../components/Toolbar/Toolbar';
 import useSearchAndSort from '../../../hooks/useSearchAndSort';
 import AddAlbumForm from '../AddAlbumForm/AddAlbumForm';
 import AlbumList from '../AlbumList/AlbumList';
-import { ALBUM_SEARCH_CRITERIA, ALBUM_SORT_OPTIONS } from '../albumsConfig';
+import { ALBUM_SEARCH_CRITERIA } from '../albumsConfig';
 
 const NO_ALBUMS_MESSAGE = 'אין אלבומים להצגה';
 const NO_MATCHING_ALBUMS_MESSAGE = 'לא נמצאו אלבומים מתאימים';
-const ALBUM_LIST_SETTINGS = {
-  searchCriteria: ALBUM_SEARCH_CRITERIA,
-  sortOptions: ALBUM_SORT_OPTIONS,
-};
+const ALBUM_LIST_SETTINGS = { searchCriteria: ALBUM_SEARCH_CRITERIA };
 
 function AlbumListPage({ albums, onAddAlbum }) {
   const {
