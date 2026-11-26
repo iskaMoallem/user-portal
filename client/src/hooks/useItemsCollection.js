@@ -168,6 +168,7 @@ function useItemsCollection(
     isLoading,
     hasLoadingFailed,
     errorMessage,
+    reloadItems: loadItems,
     isItemLocked,
     addItem,
     updateItem,

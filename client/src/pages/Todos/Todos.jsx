@@ -1,6 +1,7 @@
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
 import LoadingMessage from '../../components/LoadingMessage/LoadingMessage';
 import PageSection from '../../components/PageSection/PageSection';
+import RetryButton from '../../components/RetryButton/RetryButton';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import SortSelect from '../../components/SortSelect/SortSelect';
 import Toolbar from '../../components/Toolbar/Toolbar';
@@ -25,6 +26,7 @@ function Todos() {
     isLoading,
     hasLoadingFailed,
     errorMessage,
+    reloadItems,
     isItemLocked,
     addItem,
     updateItem,
@@ -47,7 +49,7 @@ function Todos() {
       return <LoadingMessage />;
     }
     if (hasLoadingFailed) {
-      return null;
+      return <RetryButton onRetry={reloadItems} />;
     }
     return (
       <>

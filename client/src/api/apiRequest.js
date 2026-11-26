@@ -1,9 +1,10 @@
+import { findConnectionErrorMessage, findStatusErrorMessage } from './serverErrorMessages';
+
 const SERVER_URL = 'http://localhost:3001';
-const SERVER_UNAVAILABLE_MESSAGE = 'לא ניתן להתחבר לשרת. בדקו שהשרת פועל ונסו שוב.';
-const REQUEST_FAILED_MESSAGE = 'הפעולה נכשלה. נסו שוב.';
+const REQUEST_TIMEOUT_MS = 10000;
 
 function buildRequestOptions(method, body) {
-  const requestOptions = { method };
+  const requestOptions = { method, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) };
   if (body !== undefined) {
     requestOptions.headers = { 'Content-Type': 'application/json' };
     requestOptions.body = JSON.stringify(body);
@@ -14,15 +15,15 @@ function buildRequestOptions(method, body) {
 async function sendToServer(path, requestOptions) {
   try {
     return await fetch(`${SERVER_URL}${path}`, requestOptions);
-  } catch {
-    throw new Error(SERVER_UNAVAILABLE_MESSAGE);
+  } catch (error) {
+    throw new Error(findConnectionErrorMessage(error));
   }
 }
 
 async function apiRequest(method, path, body) {
   const response = await sendToServer(path, buildRequestOptions(method, body));
   if (!response.ok) {
-    throw new Error(REQUEST_FAILED_MESSAGE);
+    throw new Error(findStatusErrorMessage(response.status));
   }
   return response.json();
 }

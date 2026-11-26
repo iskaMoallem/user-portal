@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
 import LoadingMessage from '../../components/LoadingMessage/LoadingMessage';
 import PageSection from '../../components/PageSection/PageSection';
+import RetryButton from '../../components/RetryButton/RetryButton';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import Toolbar from '../../components/Toolbar/Toolbar';
 import useCurrentUser from '../../hooks/useCurrentUser';
@@ -68,6 +69,7 @@ function Posts() {
     isLoading,
     hasLoadingFailed,
     errorMessage,
+    reloadItems,
     isItemLocked,
     addItem,
     updateItem,
@@ -160,8 +162,8 @@ function Posts() {
     if (isLoading) {
       return <LoadingMessage />;
     }
-    if (!isListReady) {
-      return null;
+    if (hasLoadingFailed) {
+      return <RetryButton onRetry={reloadItems} />;
     }
     return (
       <>
