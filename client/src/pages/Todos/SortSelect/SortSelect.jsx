@@ -1,5 +1,5 @@
-import SelectField from '../SelectField/SelectField';
-import { toSelectOptions } from '../../utils/searchAndSort';
+import SelectField from '../../../sharedComponents/SelectField/SelectField';
+import { toSelectOptions } from '../../../utils/searchAndSort';
 
 const SORT_LABEL = 'מיון לפי';
 

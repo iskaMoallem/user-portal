@@ -1,4 +1,4 @@
-import ItemForm from '../../../components/ItemForm/ItemForm';
+import ItemForm from '../../../sharedComponents/ItemForm/ItemForm';
 import useOpenableForm from '../../../hooks/useOpenableForm';
 import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_POST_FIELDS } from '../postsConfig';

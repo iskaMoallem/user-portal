@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { checkUsernameExists } from '../../api/usersApi';
-import AuthLayout from '../../components/AuthLayout/AuthLayout';
-import Form from '../../components/Form/Form';
-import PasswordRequirements from '../../components/PasswordRequirements/PasswordRequirements';
+import AuthLayout from '../../sharedComponents/AuthLayout/AuthLayout';
+import Form from '../../sharedComponents/Form/Form';
+import PasswordRequirements from './PasswordRequirements/PasswordRequirements';
 import { REGISTER_FIELD_ERROR_FINDERS, findRegisterFormError } from '../../validation/registerRules';
 import { LOGIN_PATH, REGISTER_DETAILS_PATH } from '../../routes/appPaths';
 

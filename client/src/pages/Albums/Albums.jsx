@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import LoadingOrRetry from '../../components/LoadingOrRetry/LoadingOrRetry';
-import PageSection from '../../components/PageSection/PageSection';
+import ErrorMessage from '../../sharedComponents/ErrorMessage/ErrorMessage';
+import LoadingOrRetry from '../../sharedComponents/LoadingOrRetry/LoadingOrRetry';
+import PageSection from '../../sharedComponents/PageSection/PageSection';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import useUserResource from '../../hooks/useUserResource';
 import useAlbumsRoute from '../../hooks/useAlbumsRoute';

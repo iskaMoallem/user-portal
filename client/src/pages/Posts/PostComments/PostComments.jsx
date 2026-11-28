@@ -1,5 +1,5 @@
-import ErrorMessage from '../../../components/ErrorMessage/ErrorMessage';
-import LoadingOrRetry from '../../../components/LoadingOrRetry/LoadingOrRetry';
+import ErrorMessage from '../../../sharedComponents/ErrorMessage/ErrorMessage';
+import LoadingOrRetry from '../../../sharedComponents/LoadingOrRetry/LoadingOrRetry';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import useItemsCollection from '../../../hooks/useItemsCollection';
 import { isItemOwnedByUser } from '../../../utils/itemLookup';

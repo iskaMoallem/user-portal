@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { createUser } from '../../api/usersApi';
-import AuthLayout from '../../components/AuthLayout/AuthLayout';
-import Form from '../../components/Form/Form';
+import AuthLayout from '../../sharedComponents/AuthLayout/AuthLayout';
+import Form from '../../sharedComponents/Form/Form';
 import useEnterUserHome from '../../hooks/useEnterUserHome';
 import { REGISTER_PATH } from '../../routes/appPaths';
 import { REGISTER_DETAILS_FIELD_ERROR_FINDERS } from '../../validation/registerRules';

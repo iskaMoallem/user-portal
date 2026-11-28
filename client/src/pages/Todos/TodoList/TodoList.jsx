@@ -1,4 +1,4 @@
-import EmptyListMessage from '../../../components/EmptyListMessage/EmptyListMessage';
+import EmptyListMessage from '../../../sharedComponents/EmptyListMessage/EmptyListMessage';
 import TodoItem from '../TodoItem/TodoItem';
 import './TodoList.css';
 

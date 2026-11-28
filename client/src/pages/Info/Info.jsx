@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import PopupWindow from '../../components/PopupWindow/PopupWindow';
+import PopupWindow from '../../sharedComponents/PopupWindow/PopupWindow';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import { buildHomePath } from '../../routes/appPaths';
 import './Info.css';

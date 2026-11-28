@@ -1,5 +1,5 @@
-import DeleteButton from '../../../components/DeleteButton/DeleteButton';
-import ItemForm from '../../../components/ItemForm/ItemForm';
+import DeleteButton from '../../../sharedComponents/DeleteButton/DeleteButton';
+import ItemForm from '../../../sharedComponents/ItemForm/ItemForm';
 import useOpenableForm from '../../../hooks/useOpenableForm';
 import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import PostComments from '../PostComments/PostComments';

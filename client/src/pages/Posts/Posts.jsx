@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
-import ErrorMessage from '../../components/ErrorMessage/ErrorMessage';
-import LoadingOrRetry from '../../components/LoadingOrRetry/LoadingOrRetry';
-import PageSection from '../../components/PageSection/PageSection';
-import SearchBar from '../../components/SearchBar/SearchBar';
-import Toolbar from '../../components/Toolbar/Toolbar';
+import ErrorMessage from '../../sharedComponents/ErrorMessage/ErrorMessage';
+import LoadingOrRetry from '../../sharedComponents/LoadingOrRetry/LoadingOrRetry';
+import PageSection from '../../sharedComponents/PageSection/PageSection';
+import SearchBar from '../../sharedComponents/SearchBar/SearchBar';
+import Toolbar from '../../sharedComponents/Toolbar/Toolbar';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import useItemsCollection from '../../hooks/useItemsCollection';
 import usePostsRoute from '../../hooks/usePostsRoute';

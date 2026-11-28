@@ -1,4 +1,4 @@
-import ItemForm from '../../../components/ItemForm/ItemForm';
+import ItemForm from '../../../sharedComponents/ItemForm/ItemForm';
 import { ALBUM_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_TEXT } from '../../../constants/buttonTexts';
 import { ADD_ALBUM_FIELDS } from '../albumsConfig';

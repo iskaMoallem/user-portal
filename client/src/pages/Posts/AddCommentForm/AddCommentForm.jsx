@@ -1,4 +1,4 @@
-import ItemForm from '../../../components/ItemForm/ItemForm';
+import ItemForm from '../../../sharedComponents/ItemForm/ItemForm';
 import { COMMENT_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_COMMENT_FIELDS } from '../commentsConfig';
 import { SMALL_BUTTON_CLASS } from '../../../constants/buttonTexts';

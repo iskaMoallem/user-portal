@@ -1,4 +1,4 @@
-import ItemForm from '../../../components/ItemForm/ItemForm';
+import ItemForm from '../../../sharedComponents/ItemForm/ItemForm';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
 import { ADD_TEXT } from '../../../constants/buttonTexts';
 import './AddTodoForm.css';

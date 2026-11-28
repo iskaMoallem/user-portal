@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import DeleteButton from '../../../components/DeleteButton/DeleteButton';
+import DeleteButton from '../../../sharedComponents/DeleteButton/DeleteButton';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import { buildAlbumsListPath } from '../../../routes/appPaths';
 import './AlbumHeader.css';

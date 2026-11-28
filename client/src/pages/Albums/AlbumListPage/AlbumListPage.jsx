@@ -1,5 +1,5 @@
-import SearchBar from '../../../components/SearchBar/SearchBar';
-import Toolbar from '../../../components/Toolbar/Toolbar';
+import SearchBar from '../../../sharedComponents/SearchBar/SearchBar';
+import Toolbar from '../../../sharedComponents/Toolbar/Toolbar';
 import useSearchAndSort from '../../../hooks/useSearchAndSort';
 import AddAlbumForm from '../AddAlbumForm/AddAlbumForm';
 import AlbumList from '../AlbumList/AlbumList';
