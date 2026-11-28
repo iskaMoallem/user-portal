@@ -1,9 +1,9 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
+import { ADD_TEXT } from '../../../constants/buttonTexts';
 import './AddTodoForm.css';
 
 const ADD_TODO_FIELDS = [{ label: 'משימה חדשה', name: 'title' }];
-const ADD_TODO_BUTTON_TEXT = 'הוספה';
 
 function buildNewTodo(title) {
   return { title, completed: false };
@@ -19,7 +19,7 @@ function AddTodoForm({ onAddTodo }) {
       <ItemForm
         fields={ADD_TODO_FIELDS}
         fieldErrorFinders={TODO_FIELD_ERROR_FINDERS}
-        submitText={ADD_TODO_BUTTON_TEXT}
+        submitText={ADD_TEXT}
         onSubmit={addNewTodo}
         shouldResetOnSuccess
       />

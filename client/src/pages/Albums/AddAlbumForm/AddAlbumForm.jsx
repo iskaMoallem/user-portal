@@ -1,9 +1,8 @@
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import { ALBUM_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
+import { ADD_TEXT } from '../../../constants/buttonTexts';
 import { ADD_ALBUM_FIELDS } from '../albumsConfig';
 import './AddAlbumForm.css';
-
-const ADD_ALBUM_BUTTON_TEXT = 'הוספה';
 
 function AddAlbumForm({ onAddAlbum }) {
   return (
@@ -11,7 +10,7 @@ function AddAlbumForm({ onAddAlbum }) {
       <ItemForm
         fields={ADD_ALBUM_FIELDS}
         fieldErrorFinders={ALBUM_FIELD_ERROR_FINDERS}
-        submitText={ADD_ALBUM_BUTTON_TEXT}
+        submitText={ADD_TEXT}
         onSubmit={onAddAlbum}
         shouldResetOnSuccess
       />

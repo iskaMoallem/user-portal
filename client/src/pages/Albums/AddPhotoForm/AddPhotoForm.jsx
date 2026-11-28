@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
+import { ADD_TEXT } from '../../../constants/buttonTexts';
 import { ADD_PHOTO_FIELDS, buildNewPhoto } from '../photosConfig';
 import './AddPhotoForm.css';
 
-const ADD_PHOTO_BUTTON_TEXT = 'הוספה';
 const PHOTO_ADDED_AT_END_MESSAGE = 'התמונה נוספה ותופיע בסוף האלבום';
 
 function AddPhotoForm({ album, hasMoreItems, onAddPhoto }) {
@@ -29,7 +29,7 @@ function AddPhotoForm({ album, hasMoreItems, onAddPhoto }) {
       <ItemForm
         fields={ADD_PHOTO_FIELDS}
         fieldErrorFinders={PHOTO_FIELD_ERROR_FINDERS}
-        submitText={ADD_PHOTO_BUTTON_TEXT}
+        submitText={ADD_TEXT}
         onSubmit={addNewPhoto}
         shouldResetOnSuccess
       />
