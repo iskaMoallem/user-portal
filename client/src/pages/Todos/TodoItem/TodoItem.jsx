@@ -1,4 +1,4 @@
-import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
+import DeleteButton from '../../../components/DeleteButton/DeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useOpenableForm from '../../../hooks/useOpenableForm';
 import { TODO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
@@ -60,7 +60,7 @@ function TodoItem({ todo, isLocked, onUpdateTodo, onDeleteTodo }) {
         >
           {EDIT_TEXT}
         </button>
-        <ConfirmDeleteButton onConfirmDelete={deleteThisTodo} isLocked={isLocked} />
+        <DeleteButton onConfirmDelete={deleteThisTodo} isLocked={isLocked} />
       </span>
     );
   }

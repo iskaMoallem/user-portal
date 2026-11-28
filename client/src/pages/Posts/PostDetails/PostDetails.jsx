@@ -1,4 +1,4 @@
-import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
+import DeleteButton from '../../../components/DeleteButton/DeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useOpenableForm from '../../../hooks/useOpenableForm';
 import { POST_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
@@ -52,7 +52,7 @@ function PostDetails({
         <button className="button-small button-outline" onClick={openForm} disabled={isLocked}>
           {EDIT_TEXT}
         </button>
-        <ConfirmDeleteButton onConfirmDelete={onDeletePost} isLocked={isLocked} />
+        <DeleteButton onConfirmDelete={onDeletePost} isLocked={isLocked} />
       </>
     );
   }

@@ -1,4 +1,4 @@
-import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
+import DeleteButton from '../../../components/DeleteButton/DeleteButton';
 import ItemForm from '../../../components/ItemForm/ItemForm';
 import useOpenableForm from '../../../hooks/useOpenableForm';
 import { PHOTO_FIELD_ERROR_FINDERS } from '../../../validation/itemRules';
@@ -47,7 +47,7 @@ function PhotoCard({ photo, isLocked, onUpdatePhoto, onDeletePhoto }) {
         >
           {EDIT_TEXT}
         </button>
-        <ConfirmDeleteButton onConfirmDelete={deleteThisPhoto} isLocked={isLocked} />
+        <DeleteButton onConfirmDelete={deleteThisPhoto} isLocked={isLocked} />
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import ConfirmDeleteButton from '../../../components/ConfirmDeleteButton/ConfirmDeleteButton';
+import DeleteButton from '../../../components/DeleteButton/DeleteButton';
 import useCurrentUser from '../../../hooks/useCurrentUser';
 import { buildAlbumsListPath } from '../../../routes/appPaths';
 import './AlbumHeader.css';
@@ -17,7 +17,7 @@ function AlbumHeader({ album, isAlbumLocked, onDeleteAlbum }) {
     return (
       <div className="album-header-title-row">
         <h3 className="album-header-title">{album.title}</h3>
-        <ConfirmDeleteButton onConfirmDelete={onDeleteAlbum} isLocked={isAlbumLocked} />
+        <DeleteButton onConfirmDelete={onDeleteAlbum} isLocked={isAlbumLocked} />
       </div>
     );
   }

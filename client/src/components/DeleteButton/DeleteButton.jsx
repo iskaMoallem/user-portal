@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import './ConfirmDeleteButton.css';
+import './DeleteButton.css';
 
 const DELETE_TEXT = 'מחק';
 const CONFIRM_QUESTION = 'למחוק?';
 const CONFIRM_YES_TEXT = 'כן';
 const CONFIRM_NO_TEXT = 'לא';
 
-function ConfirmDeleteButton({ onConfirmDelete, isLocked }) {
+function DeleteButton({ onConfirmDelete, isLocked }) {
   const [isAskingConfirmation, setIsAskingConfirmation] = useState(false);
 
   function askForConfirmation() {
@@ -57,4 +57,4 @@ function ConfirmDeleteButton({ onConfirmDelete, isLocked }) {
   );
 }
 
-export default ConfirmDeleteButton;
+export default DeleteButton;
