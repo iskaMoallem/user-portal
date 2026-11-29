@@ -55,7 +55,8 @@ function buildScopeRoutePaths(scopePath) {
   ];
 }
 
-const POSTS_ROUTE_PATHS = [MY_POSTS_SCOPE_PATH, ALL_POSTS_SCOPE_PATH].flatMap(buildScopeRoutePaths);
+const POSTS_ROUTE_PATHS =
+  [MY_POSTS_SCOPE_PATH, ALL_POSTS_SCOPE_PATH].flatMap(buildScopeRoutePaths);
 
 function buildPostsListPath(username, isAllPosts) {
   const scopePath = isAllPosts ? ALL_POSTS_SCOPE_PATH : MY_POSTS_SCOPE_PATH;

@@ -25,7 +25,8 @@ function UserProvider({ children }) {
   function login(user) {
     const userWithoutPassword = removePassword(user);
     setCurrentUser(userWithoutPassword);
-    localStorage.setItem(CURRENT_USER_STORAGE_KEY, JSON.stringify(userWithoutPassword));
+    localStorage.setItem(CURRENT_USER_STORAGE_KEY,
+      JSON.stringify(userWithoutPassword));
   }
 
   function logout() {
