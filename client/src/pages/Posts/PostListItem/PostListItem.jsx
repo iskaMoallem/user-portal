@@ -19,7 +19,8 @@ function PostListItem({ post, isSelected, onToggleSelect, details }) {
       <div className="post-list-item-row">
         <span className="post-list-item-id">{post.id}</span>
         <span className="post-list-item-title">{post.title}</span>
-        <button className="button-small button-outline" onClick={toggleThisPost}>
+        <button className="button-small button-outline"
+          onClick={toggleThisPost}>
           {selectButtonText}
         </button>
       </div>

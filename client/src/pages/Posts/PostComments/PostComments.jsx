@@ -69,7 +69,8 @@ function PostComments({ postId, isCommentsOpen, onOpenComments }) {
     return (
       <>
         <h4 className="post-comments-title">{COMMENTS_TITLE}</h4>
-        <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed} onRetry={reloadItems}>
+        <LoadingOrRetry isLoading={isLoading} hasLoadingFailed={hasLoadingFailed}
+          onRetry={reloadItems}>
           {buildCommentsContent()}
         </LoadingOrRetry>
       </>
