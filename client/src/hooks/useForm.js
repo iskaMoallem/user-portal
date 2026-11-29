@@ -20,9 +20,11 @@ function useForm(initialValues, submitAction) {
     setIsSubmitting(true);
     try {
       await submitAction(formValues, resetFormValues);
-    } catch (error) {
+    }
+    catch (error) {
       setErrorMessage(error.message);
-    } finally {
+    }
+    finally {
       setIsSubmitting(false);
     }
   }

@@ -18,7 +18,8 @@ function useSearchAndSort(items, { searchCriteria, sortOptions = NO_SORT_OPTIONS
 
   const searchCriterion = findOptionByField(searchCriteria, searchField);
   const matchingItems = filterItems(items, searchCriterion, searchValue);
-  const displayedItems = sortIfNeeded(matchingItems, findOptionByField(sortOptions, sortField));
+  const displayedItems = sortIfNeeded(matchingItems,
+    findOptionByField(sortOptions, sortField));
 
   function changeSearchField(newSearchField) {
     setSearchField(newSearchField);

@@ -99,10 +99,12 @@ function useItemsCollection(
       const firstItems = await fetchFirstItems();
       setItems(firstItems.pageItems);
       setHasMoreItems(firstItems.hasMoreItems);
-    } catch (error) {
+    }
+    catch (error) {
       setErrorMessage(error.message);
       setHasLoadingFailed(true);
-    } finally {
+    }
+    finally {
       setIsLoading(false);
     }
   }

@@ -12,8 +12,10 @@ function buildUserRoutePattern(routePath) {
 }
 
 const ALL_POSTS_PATTERN = buildUserRoutePattern(`${ALL_POSTS_SCOPE_PATH}/*`);
-const MY_POST_COMMENTS_PATTERN = buildUserRoutePattern(buildPostCommentsRoutePath(MY_POSTS_SCOPE_PATH));
-const ALL_POST_COMMENTS_PATTERN = buildUserRoutePattern(buildPostCommentsRoutePath(ALL_POSTS_SCOPE_PATH));
+const MY_POST_COMMENTS_PATTERN = buildUserRoutePattern(
+  buildPostCommentsRoutePath(MY_POSTS_SCOPE_PATH));
+const ALL_POST_COMMENTS_PATTERN = buildUserRoutePattern(
+  buildPostCommentsRoutePath(ALL_POSTS_SCOPE_PATH));
 
 function usePostsRoute() {
   const routeParams = useParams();
