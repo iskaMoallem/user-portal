@@ -103,7 +103,7 @@ function useItemsCollection(
     catch (error) {
       setErrorMessage(error.message);
       setHasLoadingFailed(true);
-    }
+    } 
     finally {
       setIsLoading(false);
     }
